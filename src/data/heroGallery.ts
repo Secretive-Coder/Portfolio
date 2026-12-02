@@ -1,0 +1,133 @@
+export interface HeroGalleryFrame {
+  readonly id: string
+  readonly index: string
+  readonly title: string
+  readonly category: string
+  readonly year: string
+  readonly caption: string
+  readonly imageUrl: string
+  readonly href: string
+}
+
+export const HERO_GALLERY_FRAMES: readonly HeroGalleryFrame[] = [
+  {
+    id: 'frame-01',
+    index: '01',
+    title: 'Spatial Canvas Engine',
+    category: 'WebGL / GLSL',
+    year: '2024',
+    caption: 'Instanced particle physics at locked 60 FPS.',
+    imageUrl: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=600&q=80',
+    href: '#projects',
+  },
+  {
+    id: 'frame-02',
+    index: '02',
+    title: 'Reactive Enterprise Suite',
+    category: 'TanStack / React 19',
+    year: '2024',
+    caption: 'Type-safe file-based architecture at scale.',
+    imageUrl: 'https://images.unsplash.com/photo-1634017839464-5c339ebe3cb4?auto=format&fit=crop&w=600&q=80',
+    href: '#projects',
+  },
+  {
+    id: 'frame-03',
+    index: '03',
+    title: 'Kinetic Motion Lab',
+    category: 'GSAP / Lenis',
+    year: '2023',
+    caption: 'Frictionless scroll choreography & spring physics.',
+    imageUrl: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&w=600&q=80',
+    href: '#projects',
+  },
+  {
+    id: 'frame-04',
+    index: '04',
+    title: 'Obsidian Geometry',
+    category: '3D Direction',
+    year: '2024',
+    caption: 'Minimalist spatial depth & light studies.',
+    imageUrl: 'https://images.unsplash.com/photo-1618172193763-c511deb635ca?auto=format&fit=crop&w=600&q=80',
+    href: '#manifesto',
+  },
+  {
+    id: 'frame-05',
+    index: '05',
+    title: 'Shader Synthesis',
+    category: 'Creative Coding',
+    year: '2024',
+    caption: 'Procedural noise fields & audio reactivity.',
+    imageUrl: 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&w=600&q=80',
+    href: '#services',
+  },
+  {
+    id: 'frame-06',
+    index: '06',
+    title: 'Editorial Systems',
+    category: 'Typography & Grid',
+    year: '2024',
+    caption: 'Expressive hierarchy with intentional whitespace.',
+    imageUrl: 'https://images.unsplash.com/photo-1558591710-4b4a1ae0f04d?auto=format&fit=crop&w=600&q=80',
+    href: '#manifesto',
+  },
+  {
+    id: 'frame-07',
+    index: '07',
+    title: 'Monolith Interface',
+    category: 'UI Architecture',
+    year: '2024',
+    caption: 'Modular components engineered for longevity.',
+    imageUrl: 'https://images.unsplash.com/photo-1604871000636-074fa5117945?auto=format&fit=crop&w=600&q=80',
+    href: '#services',
+  },
+  {
+    id: 'frame-08',
+    index: '08',
+    title: 'Luminous Field',
+    category: 'Visual Study',
+    year: '2023',
+    caption: 'Sub-millisecond pointer & scroll telemetry.',
+    imageUrl: 'https://images.unsplash.com/photo-1579783902614-a3fb3927b6a5?auto=format&fit=crop&w=600&q=80',
+    href: '#metrics',
+  },
+  {
+    id: 'frame-09',
+    index: '09',
+    title: 'Architectural Rhythm',
+    category: 'Design Engineering',
+    year: '2024',
+    caption: 'Precision pacing across every viewport.',
+    imageUrl: 'https://images.unsplash.com/photo-1518640467707-6811f4a6ab73?auto=format&fit=crop&w=600&q=80',
+    href: '#projects',
+  },
+  {
+    id: 'frame-10',
+    index: '10',
+    title: 'Chromatic Drift',
+    category: 'Interactive Media',
+    year: '2024',
+    caption: 'Tactile micro-interactions & magnetic cues.',
+    imageUrl: 'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=600&q=80',
+    href: '#contact',
+  },
+  {
+    id: 'frame-11',
+    index: '11',
+    title: 'Vector Horizon',
+    category: 'Performance Lab',
+    year: '2024',
+    caption: 'Zero-bloat bundles & 100/100 core vitals.',
+    imageUrl: 'https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=600&q=80',
+    href: '#metrics',
+  },
+  {
+    id: 'frame-12',
+    index: '12',
+    title: 'Studio Telemetry',
+    category: 'Commissions',
+    year: '2024',
+    caption: 'Available for select creative engineering work.',
+    imageUrl: 'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&w=600&q=80',
+    href: '#contact',
+  },
+]

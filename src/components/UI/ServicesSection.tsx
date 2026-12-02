@@ -1,6 +1,12 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Crosshair } from '../Common/Crosshair'
+import { SplitTextReveal } from '../Common/SplitTextReveal'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import type { ServiceCapability } from '../../types/service'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const SERVICES: readonly ServiceCapability[] = [
   {
@@ -47,11 +53,41 @@ const SERVICES: readonly ServiceCapability[] = [
 
 export function ServicesSection() {
   const [activeServiceId, setActiveServiceId] = useState<string>(SERVICES[0].id)
+  const prefersReducedMotion = useReducedMotion()
+  const sectionRef = useRef<HTMLElement>(null)
+  const matrixRef = useRef<HTMLDivElement>(null)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    const matrix = matrixRef.current
+    if (!section || !matrix || prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        matrix,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: matrix,
+            start: 'top 84%',
+            once: true,
+          },
+        }
+      )
+    }, section)
+
+    return () => ctx.revert()
+  }, [prefersReducedMotion])
 
   return (
     <section
       id="services"
-      className="relative min-h-screen w-full px-6 md:px-16 lg:px-24 py-32 bg-[#060608] border-b border-neutral-900"
+      ref={sectionRef}
+      className="relative min-h-screen w-full px-6 md:px-16 lg:px-24 py-32 bg-[#060608]/90 border-b border-neutral-900"
     >
       <Crosshair className="absolute top-12 left-6 hidden md:block" size={14} />
       <Crosshair className="absolute top-12 right-6 hidden md:block" size={14} />
@@ -62,11 +98,16 @@ export function ServicesSection() {
           <div className="space-y-3">
             <div className="flex items-center gap-2 text-xs font-mono-tech text-indigo-400 uppercase tracking-widest">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-              <span>03 / Capabilities & Services</span>
+              <span>03 / Capabilities &amp; Services</span>
             </div>
-            <h2 className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold text-neutral-100 uppercase tracking-tight">
-              Craft & <span className="font-editorial lowercase font-normal text-purple-300">mastery.</span>
-            </h2>
+            <SplitTextReveal
+              as="h2"
+              className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold text-neutral-100 uppercase tracking-tight"
+              segments={[
+                { text: 'Craft &' },
+                { text: 'mastery.', className: 'text-purple-300' },
+              ]}
+            />
           </div>
 
           <p className="text-xs sm:text-sm font-mono-tech text-neutral-400 max-w-xs">
@@ -75,15 +116,17 @@ export function ServicesSection() {
         </div>
 
         {/* Interactive Services Matrix */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Left Navigation Buttons */}
-          <div className="lg:col-span-5 space-y-3">
+        <div ref={matrixRef} className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Left Navigation Buttons (Sticky on Desktop) */}
+          <div role="tablist" aria-label="Service capabilities" className="lg:col-span-5 space-y-3 lg:sticky lg:top-28">
             {SERVICES.map((service) => {
               const isActive = service.id === activeServiceId
               return (
                 <button
                   key={service.id}
                   type="button"
+                  role="tab"
+                  aria-selected={isActive}
                   onClick={() => setActiveServiceId(service.id)}
                   className={`w-full text-left p-6 rounded-2xl border transition-all duration-300 flex items-center justify-between group ${
                     isActive
@@ -117,6 +160,7 @@ export function ServicesSection() {
               return (
                 <div
                   key={`detail-${service.id}`}
+                  role="tabpanel"
                   className="relative p-8 md:p-12 rounded-3xl border border-neutral-800/90 bg-neutral-950/80 backdrop-blur-xl space-y-8 animate-fadeIn"
                 >
                   <Crosshair className="absolute top-4 left-4" size={12} />
@@ -131,7 +175,7 @@ export function ServicesSection() {
                     <h3 className="text-2xl sm:text-3xl font-display font-bold text-neutral-100">
                       {service.title}
                     </h3>
-                    <p className="text-base font-editorial text-neutral-300">
+                    <p className="text-base font-display text-neutral-300">
                       {service.tagline}
                     </p>
                   </div>

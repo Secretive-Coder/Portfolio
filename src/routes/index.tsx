@@ -1,12 +1,12 @@
-import { createFileRoute } from '@tanstack/react-router'
-import { HeroSection } from '../components/UI/HeroSection'
-import { ManifestoSection } from '../components/UI/ManifestoSection'
-import { ProjectsSection } from '../components/UI/ProjectsSection'
-import { ServicesSection } from '../components/UI/ServicesSection'
-import { MetricsSection } from '../components/UI/MetricsSection'
-import { ContactSection } from '../components/UI/ContactSection'
+import { createFileRoute } from "@tanstack/react-router";
+import { HeroSection } from "../components/UI/HeroSection";
+import { ManifestoSection } from "../components/UI/ManifestoSection";
+import { ProjectsSection } from "../components/UI/ProjectsSection";
+import { ServicesSection } from "../components/UI/ServicesSection";
+import { MetricsSection } from "../components/UI/MetricsSection";
+import { ContactSection } from "../components/UI/ContactSection";
 
-export const Route = createFileRoute('/')({
+export const Route = createFileRoute("/")({
   component: function IndexPage() {
     return (
       <div className="flex flex-col w-full">
@@ -28,6 +28,6 @@ export const Route = createFileRoute('/')({
         {/* Act 7: The Conversion Terminal & Expansive Footer */}
         <ContactSection />
       </div>
-    )
+    );
   },
-})
+});

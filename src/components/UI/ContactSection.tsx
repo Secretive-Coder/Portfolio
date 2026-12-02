@@ -1,7 +1,14 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { CharacterRoll } from '../Common/CharacterRoll'
 import { Crosshair } from '../Common/Crosshair'
+import { Magnetic } from '../Common/Magnetic'
+import { SplitTextReveal } from '../Common/SplitTextReveal'
+import { useReducedMotion } from '../../hooks/useReducedMotion'
 import type { BudgetRange, InquiryFormData, ServiceType } from '../../types/inquiry'
+
+gsap.registerPlugin(ScrollTrigger)
 
 const SERVICES_OPTIONS: readonly ServiceType[] = [
   'Creative Web & 3D',
@@ -22,9 +29,13 @@ const SOCIAL_CHANNELS = [
   { label: 'LinkedIn', href: 'https://linkedin.com' },
   { label: 'Twitter / X', href: 'https://x.com' },
   { label: 'Dribbble', href: 'https://dribbble.com' },
-]
+] as const
 
 export function ContactSection() {
+  const prefersReducedMotion = useReducedMotion()
+  const sectionRef = useRef<HTMLElement>(null)
+  const contentRef = useRef<HTMLDivElement>(null)
+
   const [formData, setFormData] = useState<InquiryFormData>({
     name: '',
     email: '',
@@ -34,7 +45,33 @@ export function ContactSection() {
   })
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false)
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  useEffect(() => {
+    const section = sectionRef.current
+    const content = contentRef.current
+    if (!section || !content || prefersReducedMotion) return
+
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        content,
+        { opacity: 0, y: 40 },
+        {
+          opacity: 1,
+          y: 0,
+          duration: 0.9,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: content,
+            start: 'top 85%',
+            once: true,
+          },
+        }
+      )
+    }, section)
+
+    return () => ctx.revert()
+  }, [prefersReducedMotion])
+
+  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
     e.preventDefault()
     setIsSubmitted(true)
     setTimeout(() => {
@@ -52,25 +89,32 @@ export function ContactSection() {
   return (
     <section
       id="contact"
-      className="relative min-h-screen w-full px-6 md:px-16 lg:px-24 pt-32 pb-12 bg-[#050507] flex flex-col justify-between"
+      ref={sectionRef}
+      className="relative min-h-screen w-full px-6 md:px-16 lg:px-24 pt-32 pb-12 bg-[#050507]/95 flex flex-col justify-between"
     >
       <Crosshair className="absolute top-12 left-6 hidden md:block" size={14} />
       <Crosshair className="absolute top-12 right-6 hidden md:block" size={14} />
 
-      <div className="max-w-5xl mx-auto w-full space-y-16 my-auto">
+      <div ref={contentRef} className="max-w-5xl mx-auto w-full space-y-16 my-auto">
         {/* Section Headline */}
         <div className="space-y-4 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono-tech text-indigo-400 uppercase tracking-widest">
             <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
-            <span>05 / Initiation & Inquiries</span>
+            <span>05 / Initiation &amp; Inquiries</span>
           </div>
 
-          <h2 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-neutral-100 uppercase tracking-tight leading-tight">
-            Let's build something <br />
-            <span className="font-editorial lowercase font-normal text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300">
-              remarkable together.
-            </span>
-          </h2>
+          <SplitTextReveal
+            as="h2"
+            className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold text-neutral-100 uppercase tracking-tight leading-[1.02]"
+            segments={[
+              { text: "Let's build something", lineBreakAfter: true },
+              {
+                text: 'remarkable together.',
+                className:
+                  'text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300',
+              },
+            ]}
+          />
 
           <p className="text-sm sm:text-base text-neutral-400 font-light max-w-xl">
             Have a project in mind or seeking technical leadership? Send a brief inquiry below.
@@ -81,7 +125,7 @@ export function ContactSection() {
         {/* Interactive Inquiry Terminal Form */}
         <form
           onSubmit={handleSubmit}
-          className="p-8 sm:p-12 rounded-3xl border border-neutral-800/80 bg-neutral-950/70 backdrop-blur-xl space-y-8 relative"
+          className="p-8 sm:p-12 rounded-3xl border border-neutral-800/80 bg-neutral-950/75 backdrop-blur-xl space-y-8 relative"
         >
           <Crosshair className="absolute top-4 left-4" size={12} />
           <Crosshair className="absolute top-4 right-4" size={12} />
@@ -191,13 +235,15 @@ export function ContactSection() {
 
           {/* Submit Button & Direct Contacts */}
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-neutral-900">
-            <button
-              type="submit"
-              className="px-8 py-4 rounded-full bg-neutral-100 text-neutral-950 font-display font-bold text-sm uppercase tracking-wider hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300"
-              data-cursor-text="SEND"
-            >
-              {isSubmitted ? 'Inquiry Dispatched ✓' : <CharacterRoll text="Dispatch Inquiry ↗" isUppercase />}
-            </button>
+            <Magnetic strength={0.25}>
+              <button
+                type="submit"
+                className="px-8 py-4 rounded-full bg-neutral-100 text-neutral-950 font-display font-bold text-sm uppercase tracking-wider hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.35)] transition-all duration-300"
+                data-cursor-text="SEND"
+              >
+                {isSubmitted ? 'Inquiry Dispatched ✓' : <CharacterRoll text="Dispatch Inquiry ↗" isUppercase />}
+              </button>
+            </Magnetic>
 
             <div className="text-xs font-mono-tech text-neutral-400 flex items-center gap-4">
               <span>Or direct email:</span>
@@ -213,23 +259,35 @@ export function ContactSection() {
       </div>
 
       {/* Expansive Architectural Footer */}
-      <footer className="max-w-6xl mx-auto w-full pt-20 border-t border-neutral-900 flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono-tech text-neutral-500">
-        <div>
-          <span>&copy; {new Date().getFullYear()} Creative Studio. All Rights Reserved.</span>
-        </div>
+      <footer className="max-w-6xl mx-auto w-full pt-20 mt-16 border-t border-neutral-900 space-y-8">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono-tech text-neutral-500">
+          <div>
+            <span>&copy; {new Date().getFullYear()} Creative Studio. All Rights Reserved.</span>
+          </div>
 
-        <div className="flex items-center gap-6">
-          {SOCIAL_CHANNELS.map((channel) => (
+          <div className="flex items-center gap-6">
+            {SOCIAL_CHANNELS.map((channel) => (
+              <a
+                key={channel.label}
+                href={channel.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-neutral-200 transition-colors"
+              >
+                <CharacterRoll text={channel.label} isUppercase />
+              </a>
+            ))}
+          </div>
+
+          <Magnetic strength={0.25}>
             <a
-              key={channel.label}
-              href={channel.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-neutral-200 transition-colors"
+              href="#hero"
+              className="px-4 py-2 rounded-full border border-neutral-800 bg-neutral-900/60 hover:border-neutral-600 text-neutral-300 hover:text-white uppercase tracking-widest transition-colors"
+              data-cursor-text="TOP"
             >
-              <CharacterRoll text={channel.label} isUppercase />
+              Back to Top ↑
             </a>
-          ))}
+          </Magnetic>
         </div>
       </footer>
     </section>

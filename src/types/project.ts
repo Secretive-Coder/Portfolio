@@ -3,6 +3,14 @@ export interface ProjectMetric {
   readonly value: string
 }
 
+export interface ProjectCaseStudy {
+  readonly overview: string
+  readonly challenge: string
+  readonly solution: string
+  readonly architectureHighlights: readonly string[]
+  readonly deliverables: readonly string[]
+}
+
 export interface Project {
   readonly id: string
   readonly slug: string
@@ -19,4 +27,5 @@ export interface Project {
   readonly liveUrl?: string
   readonly githubUrl?: string
   readonly previewImage: string
+  readonly caseStudy: ProjectCaseStudy
 }

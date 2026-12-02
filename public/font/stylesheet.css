@@ -1,0 +1,13 @@
+@font-face {
+    font-family: 'Marjourry';
+    src: url('Marjourry-Regular.eot');
+    src: local('MarjourryRegular'), local('Marjourry-Regular'),
+        url('Marjourry-Regular.eot?#iefix') format('embedded-opentype'),
+        url('Marjourry-Regular.woff2') format('woff2'),
+        url('Marjourry-Regular.woff') format('woff'),
+        url('Marjourry-Regular.ttf') format('truetype');
+    font-weight: normal;
+    font-style: normal;
+    font-display: swap;
+}
+

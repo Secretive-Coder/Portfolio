@@ -1,16 +1,25 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600;1,700&family=Syne:wght@500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap');
 @import "tailwindcss";
+
+@font-face {
+  font-family: 'Marjourry';
+  src: url('/font/Regular.woff2') format('woff2'),
+       url('/font/Regular.woff') format('woff'),
+       url('/font/Regular.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
 
 @layer base {
   :root {
     color-scheme: dark;
-    --font-display: 'Syne', sans-serif;
-    --font-serif: 'Playfair Display', serif;
+    --font-display: 'Marjourry', sans-serif;
+    --font-serif: 'Marjourry', serif;
     --font-mono: 'JetBrains Mono', monospace;
   }
 
   html {
-    scroll-behavior: smooth;
     background-color: #050507;
     color: #f3f3f6;
     overflow-x: hidden;
@@ -31,6 +40,11 @@
   ::selection {
     background-color: #6366f1;
     color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
   }
 
   /* Custom subtle scrollbar */
@@ -55,8 +69,8 @@
 }
 
 .font-editorial {
-  font-family: var(--font-serif);
-  font-style: italic;
+  font-family: var(--font-display);
+  font-style: normal;
 }
 
 .font-mono-tech {
@@ -65,10 +79,10 @@
 
 /* Architectural grid line background */
 .bg-grid-pattern {
-  background-size: 60px 60px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.02) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 64px 64px;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
 }
 
 /* Subtle crosshair pulse */
@@ -79,4 +93,61 @@
 
 .animate-crosshair {
   animation: crosshairGlow 3s ease-in-out infinite;
+}
+
+/* Kinetic marquee animations */
+@keyframes marqueeScroll {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+
+@keyframes marqueeScrollReverse {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+
+.animate-marquee {
+  animation: marqueeScroll 32s linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marqueeScrollReverse 36s linear infinite;
+}
+
+.group:hover .animate-marquee,
+.group:hover .animate-marquee-reverse {
+  animation-play-state: paused;
+}
+
+/* Panel entrance for interactive tabs */
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeSlideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee,
+  .animate-marquee-reverse,
+  .animate-crosshair,
+  .animate-pulse,
+  .animate-bounce,
+  .animate-ping {
+    animation: none !important;
+  }
+
+  .animate-fadeIn {
+    animation: none !important;
+    opacity: 1;
+    transform: none;
+  }
 }
