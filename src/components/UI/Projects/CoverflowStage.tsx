@@ -1,6 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Link } from "@tanstack/react-router";
-import { Crosshair } from "../../Common/Crosshair";
+import { useNavigate } from "@tanstack/react-router";
 import { useReducedMotion } from "../../../hooks/useReducedMotion";
 import type { Project } from "../../../types/project";
 
@@ -9,13 +8,14 @@ interface CoverflowStageProps {
 }
 
 /**
- * Continuous 3D Coverflow showcase that drifts automatically, pauses on hover,
- * and navigates directly to each project's case-study details page on click.
+ * Continuous 3D Coverflow showcase with split-panel glare cards.
+ * Drifts automatically, pauses on hover, and navigates to the details page on click,
+ * with an optional external website link in the card footer.
  */
 export function CoverflowStage({ projects }: CoverflowStageProps) {
   const prefersReducedMotion = useReducedMotion();
-  const stageRef = useRef<HTMLDivElement>(null);
-  const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
+  const navigate = useNavigate();
+  const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
   const offsetRef = useRef<number>(0);
   const velocityRef = useRef<number>(0);
@@ -25,48 +25,10 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
   const lastXRef = useRef<number>(0);
 
   useEffect(() => {
-    const stage = stageRef.current;
-    if (!stage) return;
-
     let rafId = 0;
-    let isInView = true;
     const total = projects.length;
 
-    const paintCards = (): void => {
-      const offset = offsetRef.current;
-      const isCompact =
-        typeof window !== "undefined" && window.innerWidth < 640;
-      const spacingX = isCompact ? 230 : 380;
-
-      projects.forEach((_, idx) => {
-        const el = cardRefs.current[idx];
-        if (!el) return;
-
-        let delta = idx - offset;
-        if (delta > total / 2) delta -= total;
-        if (delta < -total / 2) delta += total;
-
-        const absDelta = Math.abs(delta);
-        const translateX = delta * spacingX;
-        const translateZ = -Math.min(260, absDelta * 145);
-        const rotateY = prefersReducedMotion
-          ? 0
-          : Math.max(-42, Math.min(42, -delta * 28));
-        const scale = Math.max(0.74, 1 - absDelta * 0.16);
-        const opacity = Math.max(0.28, 1 - absDelta * 0.34);
-
-        el.style.transform = `translate3d(${translateX.toFixed(1)}px, 0px, ${translateZ.toFixed(1)}px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
-        el.style.opacity = opacity.toFixed(3);
-        el.style.zIndex = String(Math.round(100 - absDelta * 25));
-      });
-    };
-
     const updateCards = (): void => {
-      if (!isInView) {
-        rafId = 0;
-        return;
-      }
-
       if (!isDraggingRef.current && !prefersReducedMotion) {
         if (!isHoveredRef.current) {
           velocityRef.current = velocityRef.current * 0.92 + 0.0022 * 0.08;
@@ -79,40 +41,55 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
         }
       }
 
-      paintCards();
+      const offset = currentOffsetSafe(offsetRef.current, total);
+      const isCompact =
+        typeof window !== "undefined" && window.innerWidth < 640;
+      const spacingX = isCompact ? 235 : 370;
+
+      projects.forEach((_, idx) => {
+        const el = cardRefs.current[idx];
+        if (!el) return;
+
+        let delta = idx - offset;
+        if (delta > total / 2) delta -= total;
+        if (delta < -total / 2) delta += total;
+
+        const absDelta = Math.abs(delta);
+        const translateX = delta * spacingX;
+        const rotateY = prefersReducedMotion
+          ? 0
+          : Math.max(-36, Math.min(36, -delta * 24));
+        const scale = Math.max(0.76, 1 - absDelta * 0.14);
+        const opacity = Math.max(0.28, 1 - absDelta * 0.38);
+
+        el.style.transform = `translate3d(${translateX.toFixed(1)}px, 0px, 0px) perspective(1200px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
+        el.style.opacity = opacity.toFixed(3);
+        el.style.zIndex = String(Math.round(100 - absDelta * 25));
+        el.style.pointerEvents = absDelta < 0.85 ? "auto" : "none";
+      });
+
       rafId = requestAnimationFrame(updateCards);
     };
 
-    paintCards();
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries[0]?.isIntersecting ?? true;
-        isInView = visible;
-        if (visible && rafId === 0) {
-          rafId = requestAnimationFrame(updateCards);
-        }
-      },
-      { rootMargin: "150px" }
-    );
-
-    observer.observe(stage);
     rafId = requestAnimationFrame(updateCards);
-
-    return () => {
-      observer.disconnect();
-      if (rafId !== 0) cancelAnimationFrame(rafId);
-    };
+    return () => cancelAnimationFrame(rafId);
   }, [projects, prefersReducedMotion]);
+
+  const pointerIdRef = useRef<number | null>(null);
 
   const handlePointerDown = (
     event: React.PointerEvent<HTMLDivElement>,
   ): void => {
+    const target = event.target as HTMLElement | null;
+    if (target?.closest("a, button")) {
+      return;
+    }
+
     isDraggingRef.current = true;
     dragDistanceRef.current = 0;
     lastXRef.current = event.clientX;
     velocityRef.current = 0;
-    event.currentTarget.setPointerCapture(event.pointerId);
+    pointerIdRef.current = event.pointerId;
   };
 
   const handlePointerMove = (
@@ -123,6 +100,14 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
     dragDistanceRef.current += Math.abs(dx);
     lastXRef.current = event.clientX;
 
+    if (
+      dragDistanceRef.current > 6 &&
+      pointerIdRef.current !== null &&
+      !event.currentTarget.hasPointerCapture(pointerIdRef.current)
+    ) {
+      event.currentTarget.setPointerCapture(pointerIdRef.current);
+    }
+
     const total = projects.length;
     const step = dx / 300;
     offsetRef.current = (offsetRef.current - step + total) % total;
@@ -132,16 +117,23 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
   const handlePointerUp = (event: React.PointerEvent<HTMLDivElement>): void => {
     if (!isDraggingRef.current) return;
     isDraggingRef.current = false;
-    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
-      event.currentTarget.releasePointerCapture(event.pointerId);
+    if (
+      pointerIdRef.current !== null &&
+      event.currentTarget.hasPointerCapture(pointerIdRef.current)
+    ) {
+      event.currentTarget.releasePointerCapture(pointerIdRef.current);
     }
+    pointerIdRef.current = null;
+  };
+
+  const openProjectDetails = (slug: string): void => {
+    void navigate({ to: "/work/$slug", params: { slug } });
   };
 
   return (
     <div
-      ref={stageRef}
       role="region"
-      aria-label="Project coverflow gallery. Hover to pause and click any project to view its case study."
+      aria-label="Project coverflow gallery. Hover to pause and click any project to view its details."
       onMouseEnter={() => {
         isHoveredRef.current = true;
       }}
@@ -152,64 +144,120 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="relative w-full h-90 sm:h-115 flex items-center justify-center overflow-hidden select-none touch-none rounded-3xl"
-      style={{ perspective: "1300px" }}
+      className="relative w-full h-107.5 sm:h-122.5 flex items-center justify-center overflow-hidden select-none touch-none rounded-3xl"
     >
-      <div
-        className="relative w-full h-full flex items-center justify-center"
-        style={{ transformStyle: "preserve-3d" }}
-      >
-        {projects.map((project, idx) => (
-          <Link
-            key={project.id}
-            ref={(el) => {
-              cardRefs.current[idx] = el;
-            }}
-            to="/work/$slug"
-            params={{ slug: project.slug }}
-            onClick={(e) => {
-              if (dragDistanceRef.current > 8) e.preventDefault();
-            }}
-            data-cursor-text="VIEW CASE"
-            className="group absolute w-70 sm:w-125 md:w-145 aspect-16/10 rounded-2xl overflow-hidden border border-neutral-800/90 hover:border-indigo-400/80 hover:shadow-[0_24px_70px_rgba(99,102,241,0.28)] transition-[border-color,box-shadow] duration-300 bg-neutral-900 will-change-transform block"
-          >
-            <Crosshair className="absolute top-3 left-3 z-20" size={10} />
-            <Crosshair className="absolute top-3 right-3 z-20" size={10} />
+      <div className="relative w-full h-full flex items-center justify-center">
+        {projects.map((project, idx) => {
+          const visibleTags = project.tags.slice(0, 4);
+          const extraTagCount = project.tags.length - visibleTags.length;
+          const hasLiveUrl = Boolean(
+            project.liveUrl && project.liveUrl !== "#",
+          );
 
+          return (
             <div
-              className={`absolute inset-0 bg-linear-to-tr ${project.accentColor} opacity-60 z-10 pointer-events-none`}
-            />
-            <img
-              src={project.previewImage}
-              alt={project.title}
-              draggable={false}
-              className="w-full h-full object-cover brightness-90 group-hover:brightness-105 transition-[filter] duration-300"
-              loading="lazy"
-            />
+              key={project.id}
+              ref={(el) => {
+                cardRefs.current[idx] = el;
+              }}
+              role="link"
+              tabIndex={0}
+              onClick={() => {
+                if (dragDistanceRef.current > 8) return;
+                openProjectDetails(project.slug);
+              }}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  openProjectDetails(project.slug);
+                }
+              }}
+              data-cursor-text="VIEW"
+              className="group absolute w-72.5 sm:w-110 md:w-117.5 h-97.5 sm:h-110 rounded-2xl overflow-hidden border border-neutral-800/90 hover:border-indigo-400/70 hover:shadow-[0_24px_70px_rgba(99,102,241,0.22)] transition-[border-color,box-shadow] duration-300 bg-neutral-950 will-change-transform flex flex-col cursor-pointer"
+            >
+              {/* Diagonal Glare Sweep on Hover */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 z-30 -translate-x-full group-hover:translate-x-full transition-transform duration-1000 ease-out bg-linear-to-r from-transparent via-white/10 to-transparent -skew-x-12"
+              />
 
-            {/* Top Client Badge */}
-            <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/75 backdrop-blur-md border border-neutral-700 text-[10px] font-mono-tech text-neutral-300">
-              {project.client} · {project.year}
-            </div>
-
-            {/* Bottom Overlay Title & Action */}
-            <div className="absolute inset-x-0 bottom-0 z-20 p-5 sm:p-6 bg-linear-to-t from-black/90 via-black/55 to-transparent flex items-end justify-between gap-4">
-              <div className="space-y-1">
-                <span className="block text-[10px] font-mono-tech text-indigo-300 uppercase tracking-widest">
-                  INDEX #{project.id} · {project.subtitle}
-                </span>
-                <h3 className="text-lg sm:text-2xl font-display font-bold text-white">
-                  {project.title}
-                </h3>
+              {/* Top Media Preview */}
+              <div className="relative w-full h-[48%] overflow-hidden bg-neutral-900 border-b border-neutral-800/80 shrink-0">
+                <div
+                  className={`absolute inset-0 bg-linear-to-tr ${project.accentColor} opacity-45 z-10 pointer-events-none`}
+                />
+                <img
+                  src={project.previewImage}
+                  alt={project.title}
+                  draggable={false}
+                  className="w-full h-full object-cover brightness-95 group-hover:scale-105 transition-transform duration-700 ease-out"
+                  loading="lazy"
+                />
+                <div className="absolute top-3 left-3 z-20 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-neutral-700/80 text-[10px] font-mono-tech text-neutral-300">
+                  {project.client} · {project.year}
+                </div>
               </div>
 
-              <span className="px-3.5 py-1.5 rounded-full bg-neutral-100/95 text-neutral-950 font-mono-tech text-[10px] font-semibold uppercase tracking-wider group-hover:bg-white transition-colors shrink-0">
-                View Case →
-              </span>
+              {/* Bottom Structured Content */}
+              <div className="p-5 sm:p-6 flex-1 flex flex-col justify-between bg-neutral-950/95">
+                <div className="space-y-2">
+                  <h3 className="text-lg sm:text-xl font-display font-bold text-neutral-100 group-hover:text-white transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs sm:text-[13px] text-neutral-400 font-light leading-relaxed line-clamp-3">
+                    {project.description}
+                  </p>
+                </div>
+
+                {/* Tech Stack Pills */}
+                <div className="flex flex-wrap gap-1.5 pt-3">
+                  {visibleTags.map((tag) => (
+                    <span
+                      key={tag}
+                      className="px-2.5 py-0.5 rounded-full bg-neutral-900 border border-neutral-800 text-[10px] font-mono-tech text-neutral-300"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                  {extraTagCount > 0 && (
+                    <span className="px-2.5 py-0.5 rounded-full bg-neutral-900/60 border border-neutral-800 text-[10px] font-mono-tech text-neutral-500">
+                      +{extraTagCount}
+                    </span>
+                  )}
+                </div>
+
+                {/* Footer Action Row */}
+                <div className="flex items-center justify-between pt-3 mt-2 border-t border-neutral-900 text-xs font-mono-tech">
+                  {hasLiveUrl ? (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      data-cursor-text="LIVE"
+                      className="relative z-40 text-indigo-400 hover:text-indigo-300 underline-offset-4 hover:underline font-semibold transition-colors"
+                    >
+                      Live Site ↗
+                    </a>
+                  ) : (
+                    <span className="text-neutral-500 text-[10px] uppercase tracking-wider">
+                      Proprietary
+                    </span>
+                  )}
+                  <span className="text-[10px] text-neutral-500 uppercase tracking-widest">
+                    #{project.id}
+                  </span>
+                </div>
+              </div>
             </div>
-          </Link>
-        ))}
+          );
+        })}
       </div>
     </div>
   );
+}
+
+function currentOffsetSafe(offset: number, total: number): number {
+  if (total <= 0) return 0;
+  return ((offset % total) + total) % total;
 }

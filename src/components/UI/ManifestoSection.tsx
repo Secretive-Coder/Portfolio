@@ -1,51 +1,71 @@
-import { useEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { Crosshair } from '../Common/Crosshair'
-import { SplitTextReveal } from '../Common/SplitTextReveal'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Crosshair } from "../Common/Crosshair";
+import { SplitTextReveal } from "../Common/SplitTextReveal";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 const MANIFESTO_WORDS = [
-  'We', 'believe', 'digital', 'products', 'should', 'be', 'engineered', 'for', 'longevity.',
-  'Clarity', 'first,', 'craft', 'always,', 'built', 'to', 'scale.',
-  'Our', 'mission', 'is', 'to', 'make', 'complex', 'technology', 'feel', 'intuitive,',
-  'human,', 'and', 'uncompromisingly', 'impactful.'
-] as const
+  "❝Building",
+  "products",
+  "that",
+  "turn",
+  "complex",
+  "problems",
+  "into",
+  "simple",
+  "solutions",
+  "—",
+  "built",
+  "for",
+  "scale,",
+  "designed",
+  "for",
+  "resilience,",
+  "and",
+  "secured",
+  "for",
+  "the",
+  "future❞",
+] as const;
 
 const PILLARS = [
   {
-    number: '01',
-    title: 'Clarity & Precision',
-    description: 'Eliminating noise to deliver pure architectural focus and intuitive user journeys.',
+    number: "01",
+    title: "Built for Scale",
+    description:
+      "Modular, clean architectures engineered to handle growing traffic, data, and product complexity effortlessly.",
   },
   {
-    number: '02',
-    title: 'Kinetic Artistry',
-    description: 'Choreographing motion that clarifies structure rather than merely decorating.',
+    number: "02",
+    title: "Kinetic Motion",
+    description:
+      "Fluid 60 FPS animations and micro-interactions that guide attention and make interfaces feel alive.",
   },
   {
-    number: '03',
-    title: 'Engineering Rigor',
-    description: 'Strict type safety, zero-bloat dependencies, and sub-second load times.',
+    number: "03",
+    title: "Resilient Security",
+    description:
+      "Strict type safety, hardened boundaries, and dependable data flows designed to protect every layer.",
   },
-] as const
+] as const;
 
 export function ManifestoSection() {
-  const prefersReducedMotion = useReducedMotion()
-  const containerRef = useRef<HTMLDivElement>(null)
-  const wordsRef = useRef<HTMLSpanElement[]>([])
-  const pillarsRef = useRef<HTMLDivElement[]>([])
+  const prefersReducedMotion = useReducedMotion();
+  const containerRef = useRef<HTMLDivElement>(null);
+  const wordsRef = useRef<HTMLSpanElement[]>([]);
+  const pillarsRef = useRef<HTMLDivElement[]>([]);
 
   useEffect(() => {
-    const container = containerRef.current
-    if (!container || wordsRef.current.length === 0) return
+    const container = containerRef.current;
+    if (!container || wordsRef.current.length === 0) return;
 
     if (prefersReducedMotion) {
-      gsap.set(wordsRef.current, { opacity: 1 })
-      gsap.set(pillarsRef.current, { opacity: 1, y: 0 })
-      return
+      gsap.set(wordsRef.current, { opacity: 1 });
+      gsap.set(pillarsRef.current, { opacity: 1, y: 0 });
+      return;
     }
 
     const ctx = gsap.context(() => {
@@ -57,12 +77,12 @@ export function ManifestoSection() {
           stagger: 0.08,
           scrollTrigger: {
             trigger: container,
-            start: 'top 72%',
-            end: 'center 42%',
+            start: "top 72%",
+            end: "center 42%",
             scrub: 0.55,
           },
-        }
-      )
+        },
+      );
 
       gsap.fromTo(
         pillarsRef.current,
@@ -72,18 +92,18 @@ export function ManifestoSection() {
           y: 0,
           stagger: 0.12,
           duration: 0.85,
-          ease: 'power3.out',
+          ease: "power3.out",
           scrollTrigger: {
             trigger: pillarsRef.current[0],
-            start: 'top 86%',
+            start: "top 86%",
             once: true,
           },
-        }
-      )
-    }, container)
+        },
+      );
+    }, container);
 
-    return () => ctx.revert()
-  }, [prefersReducedMotion])
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
 
   return (
     <section
@@ -92,50 +112,60 @@ export function ManifestoSection() {
       className="relative min-h-screen w-full flex flex-col justify-center px-6 md:px-16 lg:px-24 py-32 border-b border-neutral-900 bg-[#060608]"
     >
       <Crosshair className="absolute top-12 left-6 hidden md:block" size={14} />
-      <Crosshair className="absolute top-12 right-6 hidden md:block" size={14} />
-      <Crosshair className="absolute bottom-12 left-6 hidden md:block" size={14} />
-      <Crosshair className="absolute bottom-12 right-6 hidden md:block" size={14} />
+      <Crosshair
+        className="absolute top-12 right-6 hidden md:block"
+        size={14}
+      />
+      <Crosshair
+        className="absolute bottom-12 left-6 hidden md:block"
+        size={14}
+      />
+      <Crosshair
+        className="absolute bottom-12 right-6 hidden md:block"
+        size={14}
+      />
 
       <div className="max-w-6xl space-y-20 mx-auto w-full">
         {/* Section Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 border-b border-neutral-800/80 pb-6">
-          <div className="flex items-center gap-2 text-xs font-mono-tech text-indigo-400 uppercase tracking-widest">
-            <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+          <div className="space-y-3">
+            <div className="flex items-center gap-2 text-xs font-mono-tech text-indigo-400 uppercase tracking-widest">
+              <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+              <span>01 / Philosophy</span>
+            </div>
             <SplitTextReveal
-              as="span"
-              segments={[{ text: '01 / Philosophy & Stance' }]}
-              stagger={0.04}
-              duration={0.7}
+              as="h2"
+              className="text-3xl sm:text-5xl md:text-6xl font-display font-extrabold text-neutral-100 uppercase tracking-tight"
+              segments={[
+                { text: "About" },
+                { text: "Me", className: "text-indigo-500" },
+              ]}
             />
           </div>
-          <SplitTextReveal
-            as="span"
-            className="text-xs font-mono-tech text-neutral-500 tracking-widest"
-            segments={[{ text: 'TRUTH IN DIGITAL CRAFT' }]}
-            stagger={0.04}
-            duration={0.7}
-            delay={0.1}
-          />
         </div>
 
         {/* Scroll-Scrub Highlighted Manifesto */}
         <div className="text-3xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-display font-bold leading-[1.14] tracking-[-0.02em]">
           {MANIFESTO_WORDS.map((word, idx) => {
             const isSpecial =
-              word === 'longevity.' || word === 'scale.' || word === 'impactful.'
+              word === "simple" ||
+              word === "solutions" ||
+              word === "scale," ||
+              word === "resilience," ||
+              word === "future❞";
             return (
               <span
                 key={`manifesto-${idx}-${word}`}
                 ref={(el) => {
-                  if (el) wordsRef.current[idx] = el
+                  if (el) wordsRef.current[idx] = el;
                 }}
                 className={`inline-block mr-[0.26em] ${
-                  isSpecial ? 'text-indigo-300' : 'text-white'
+                  isSpecial ? "text-indigo-300" : "text-white"
                 }`}
               >
                 {word}
               </span>
-            )
+            );
           })}
         </div>
 
@@ -145,13 +175,13 @@ export function ManifestoSection() {
             <div
               key={pillar.number}
               ref={(el) => {
-                if (el) pillarsRef.current[idx] = el
+                if (el) pillarsRef.current[idx] = el;
               }}
               className="relative p-8 rounded-2xl border border-neutral-800/80 bg-neutral-950/85 space-y-4 hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 group overflow-hidden"
             >
               <div
                 aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-indigo-400/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
+                className="absolute inset-x-0 top-0 h-px bg-linear-to-r from-transparent via-indigo-400/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity"
               />
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono-tech text-indigo-400">
@@ -170,5 +200,5 @@ export function ManifestoSection() {
         </div>
       </div>
     </section>
-  )
+  );
 }
