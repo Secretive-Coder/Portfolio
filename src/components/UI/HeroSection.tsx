@@ -146,7 +146,7 @@ export function HeroSection() {
             <Magnetic strength={0.25}>
               <a
                 href="#projects"
-                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-neutral-100 text-neutral-950 font-display font-bold text-xs uppercase tracking-wider hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.28)] transition-all duration-300"
+                className="inline-flex items-center justify-center px-6 py-3.5 rounded-full bg-neutral-100 text-neutral-950 font-mono-tech font-semibold text-xs uppercase tracking-wider hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.28)] transition-all duration-300"
                 data-cursor-text="EXPLORE"
               >
                 <CharacterRoll text="Explore Selected Works" isUppercase />

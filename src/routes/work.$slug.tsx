@@ -113,14 +113,14 @@ function CaseStudyPage() {
 
         {/* Title & Editorial Subtitle */}
         <header className="case-reveal space-y-6">
-          <p className="text-sm font-display text-neutral-400">
+          <p className="text-sm font-sans font-normal text-neutral-400">
             &mdash; {project.subtitle} with{" "}
             <span className="text-indigo-300">{project.editorialPhrase}</span>
           </p>
           <h1 className="text-4xl sm:text-6xl md:text-7xl font-display font-extrabold uppercase tracking-tight text-neutral-100 leading-[0.98]">
             {project.title}
           </h1>
-          <p className="text-base sm:text-xl text-neutral-300 font-light max-w-3xl leading-relaxed">
+          <p className="text-base sm:text-xl font-sans font-normal text-neutral-300 max-w-3xl leading-relaxed">
             {project.description}
           </p>
         </header>
@@ -175,7 +175,7 @@ function CaseStudyPage() {
               <span className="text-xs font-mono-tech text-indigo-400 uppercase tracking-widest">
                 01 / Overview
               </span>
-              <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed">
+              <p className="text-sm sm:text-base font-sans font-normal text-neutral-300 leading-relaxed">
                 {project.caseStudy.overview}
               </p>
             </section>
@@ -184,7 +184,7 @@ function CaseStudyPage() {
               <span className="text-xs font-mono-tech text-indigo-400 uppercase tracking-widest">
                 02 / The Challenge
               </span>
-              <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed">
+              <p className="text-sm sm:text-base font-sans font-normal text-neutral-300 leading-relaxed">
                 {project.caseStudy.challenge}
               </p>
             </section>
@@ -193,7 +193,7 @@ function CaseStudyPage() {
               <span className="text-xs font-mono-tech text-indigo-400 uppercase tracking-widest">
                 03 / Engineering Solution
               </span>
-              <p className="text-sm sm:text-base text-neutral-300 font-light leading-relaxed">
+              <p className="text-sm sm:text-base font-sans font-normal text-neutral-300 leading-relaxed">
                 {project.caseStudy.solution}
               </p>
             </section>
@@ -204,7 +204,7 @@ function CaseStudyPage() {
               <span className="text-xs font-mono-tech text-indigo-400 uppercase tracking-widest block">
                 Architecture Highlights
               </span>
-              <ul className="space-y-3 text-xs sm:text-sm text-neutral-300 font-light">
+              <ul className="space-y-3 text-xs sm:text-sm font-sans font-normal text-neutral-300">
                 {project.caseStudy.architectureHighlights.map((highlight) => (
                   <li key={highlight} className="flex items-start gap-2.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-indigo-400 mt-1.5 shrink-0" />

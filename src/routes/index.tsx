@@ -3,7 +3,7 @@ import { HeroSection } from "../components/UI/HeroSection";
 import { ManifestoSection } from "../components/UI/ManifestoSection";
 import { ProjectsSection } from "../components/UI/ProjectsSection";
 import { ServicesSection } from "../components/UI/ServicesSection";
-import { MetricsSection } from "../components/UI/MetricsSection";
+import { TechStackSection } from "../components/UI/MetricsSection";
 import { ContactSection } from "../components/UI/ContactSection";
 
 export const Route = createFileRoute("/")({
@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
         <ServicesSection />
 
         {/* Act 6: Proven Impact & Quantifiable Metrics */}
-        <MetricsSection />
+        <TechStackSection />
 
         {/* Act 7: The Conversion Terminal & Expansive Footer */}
         <ContactSection />

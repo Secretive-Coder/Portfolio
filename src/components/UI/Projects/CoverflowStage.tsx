@@ -204,7 +204,7 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
                   <h3 className="text-lg sm:text-xl font-display font-bold text-neutral-100 group-hover:text-white transition-colors">
                     {project.title}
                   </h3>
-                  <p className="text-xs sm:text-[13px] text-neutral-400 font-light leading-relaxed line-clamp-3">
+                  <p className="text-xs sm:text-[13px] font-sans text-neutral-400 font-normal leading-relaxed line-clamp-3">
                     {project.description}
                   </p>
                 </div>

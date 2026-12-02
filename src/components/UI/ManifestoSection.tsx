@@ -192,7 +192,7 @@ export function ManifestoSection() {
               <h3 className="text-lg font-display font-bold text-neutral-100 group-hover:text-white">
                 {pillar.title}
               </h3>
-              <p className="text-xs sm:text-sm text-neutral-400 font-light leading-relaxed">
+              <p className="text-xs sm:text-sm font-sans text-neutral-400 font-normal leading-relaxed">
                 {pillar.description}
               </p>
             </div>

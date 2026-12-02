@@ -224,12 +224,12 @@ export function ServicesSection() {
                     <h3 className="text-2xl sm:text-3xl font-display font-bold text-neutral-100">
                       {service.title}
                     </h3>
-                    <p className="text-base font-display text-neutral-300">
+                    <p className="text-base font-sans font-normal text-neutral-300">
                       {service.tagline}
                     </p>
                   </div>
 
-                  <p className="text-sm text-neutral-300 font-light leading-relaxed border-t border-neutral-900 pt-6">
+                  <p className="text-sm font-sans font-normal text-neutral-300 leading-relaxed border-t border-neutral-900 pt-6">
                     {service.description}
                   </p>
 
