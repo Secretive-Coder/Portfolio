@@ -128,7 +128,7 @@ export function ContactSection() {
             ]}
           />
 
-          <p className="text-sm sm:text-base text-neutral-400 font-light max-w-xl">
+          <p className="text-sm sm:text-base font-sans font-normal text-neutral-400 max-w-xl">
             Have a project in mind or seeking technical leadership? Send a brief
             inquiry below. We typically respond within 24 hours.
           </p>
@@ -214,7 +214,7 @@ export function ContactSection() {
                 onChange={(e) =>
                   setFormData({ ...formData, name: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-mono-tech transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-sans font-normal transition-colors"
               />
             </div>
 
@@ -234,7 +234,7 @@ export function ContactSection() {
                 onChange={(e) =>
                   setFormData({ ...formData, email: e.target.value })
                 }
-                className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-mono-tech transition-colors"
+                className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-sans font-normal transition-colors"
               />
             </div>
           </div>
@@ -256,7 +256,7 @@ export function ContactSection() {
               onChange={(e) =>
                 setFormData({ ...formData, message: e.target.value })
               }
-              className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-mono-tech transition-colors resize-none"
+              className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-sans font-normal transition-colors resize-none"
             />
           </div>
 
@@ -265,7 +265,7 @@ export function ContactSection() {
             <Magnetic strength={0.25}>
               <button
                 type="submit"
-                className="px-8 py-4 rounded-full bg-neutral-100 text-neutral-950 font-display font-bold text-sm uppercase tracking-wider hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.35)] transition-all duration-300"
+                className="px-8 py-4 rounded-full bg-neutral-100 text-neutral-950 font-sans font-normal text-sm uppercase tracking-wider hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.35)] transition-all duration-300"
                 data-cursor-text="SEND"
               >
                 {isSubmitted ? (
