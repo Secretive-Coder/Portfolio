@@ -152,7 +152,7 @@ export function MetricsSection() {
               ref={(el) => {
                 if (el) cardsRef.current[idx] = el
               }}
-              className="relative p-8 rounded-2xl border border-neutral-800/80 bg-neutral-950/65 backdrop-blur-md space-y-4 hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 group"
+              className="relative p-8 rounded-2xl border border-neutral-800/80 bg-neutral-950/85 space-y-4 hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 group"
             >
               <span className="text-xs font-mono-tech text-neutral-500">
                 // 0{idx + 1}

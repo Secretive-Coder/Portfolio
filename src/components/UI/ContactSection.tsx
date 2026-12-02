@@ -1,54 +1,60 @@
-import React, { useEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { CharacterRoll } from '../Common/CharacterRoll'
-import { Crosshair } from '../Common/Crosshair'
-import { Magnetic } from '../Common/Magnetic'
-import { SplitTextReveal } from '../Common/SplitTextReveal'
-import { useReducedMotion } from '../../hooks/useReducedMotion'
-import type { BudgetRange, InquiryFormData, ServiceType } from '../../types/inquiry'
+import React, { useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { CharacterRoll } from "../Common/CharacterRoll";
+import { Crosshair } from "../Common/Crosshair";
+import { Magnetic } from "../Common/Magnetic";
+import { SplitTextReveal } from "../Common/SplitTextReveal";
+import { useReducedMotion } from "../../hooks/useReducedMotion";
+import type {
+  BudgetRange,
+  InquiryFormData,
+  ServiceType,
+} from "../../types/inquiry";
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
 const SERVICES_OPTIONS: readonly ServiceType[] = [
-  'Creative Web & 3D',
-  'Full-Stack Web App',
-  'Architecture & Strategy',
-  'Performance & Motion',
-]
+  "Creative Web & 3D",
+  "Full-Stack Web App",
+  "Architecture & Strategy",
+  "Performance & Motion",
+];
 
 const BUDGET_OPTIONS: readonly BudgetRange[] = [
-  '$5k - $10k',
-  '$10k - $25k',
-  '$25k - $50k',
-  '$50k+',
-]
+  "$5k - $10k",
+  "$10k - $25k",
+  "$25k - $50k",
+  "$50k+",
+];
 
 const SOCIAL_CHANNELS = [
-  { label: 'GitHub', href: 'https://github.com' },
-  { label: 'LinkedIn', href: 'https://linkedin.com' },
-  { label: 'Twitter / X', href: 'https://x.com' },
-  { label: 'Dribbble', href: 'https://dribbble.com' },
-] as const
+  { label: "GitHub", href: "https://github.com/Secretive-Coder" },
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/progyan-pratim-handique-ab667933b",
+  },
+  { label: "Email", href: "mailto:handiqueprogyan2001@gmail.com" },
+] as const;
 
 export function ContactSection() {
-  const prefersReducedMotion = useReducedMotion()
-  const sectionRef = useRef<HTMLElement>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
+  const prefersReducedMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
   const [formData, setFormData] = useState<InquiryFormData>({
-    name: '',
-    email: '',
-    service: 'Creative Web & 3D',
-    budget: '$10k - $25k',
-    message: '',
-  })
-  const [isSubmitted, setIsSubmitted] = useState<boolean>(false)
+    name: "",
+    email: "",
+    service: "Creative Web & 3D",
+    budget: "$10k - $25k",
+    message: "",
+  });
+  const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
 
   useEffect(() => {
-    const section = sectionRef.current
-    const content = contentRef.current
-    if (!section || !content || prefersReducedMotion) return
+    const section = sectionRef.current;
+    const content = contentRef.current;
+    if (!section || !content || prefersReducedMotion) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
@@ -58,33 +64,33 @@ export function ContactSection() {
           opacity: 1,
           y: 0,
           duration: 0.9,
-          ease: 'power3.out',
+          ease: "power3.out",
           scrollTrigger: {
             trigger: content,
-            start: 'top 85%',
+            start: "top 85%",
             once: true,
           },
-        }
-      )
-    }, section)
+        },
+      );
+    }, section);
 
-    return () => ctx.revert()
-  }, [prefersReducedMotion])
+    return () => ctx.revert();
+  }, [prefersReducedMotion]);
 
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
-    e.preventDefault()
-    setIsSubmitted(true)
+    e.preventDefault();
+    setIsSubmitted(true);
     setTimeout(() => {
-      setIsSubmitted(false)
+      setIsSubmitted(false);
       setFormData({
-        name: '',
-        email: '',
-        service: 'Creative Web & 3D',
-        budget: '$10k - $25k',
-        message: '',
-      })
-    }, 4000)
-  }
+        name: "",
+        email: "",
+        service: "Creative Web & 3D",
+        budget: "$10k - $25k",
+        message: "",
+      });
+    }, 4000);
+  };
 
   return (
     <section
@@ -93,9 +99,15 @@ export function ContactSection() {
       className="relative min-h-screen w-full px-6 md:px-16 lg:px-24 pt-32 pb-12 bg-[#050507]/95 flex flex-col justify-between"
     >
       <Crosshair className="absolute top-12 left-6 hidden md:block" size={14} />
-      <Crosshair className="absolute top-12 right-6 hidden md:block" size={14} />
+      <Crosshair
+        className="absolute top-12 right-6 hidden md:block"
+        size={14}
+      />
 
-      <div ref={contentRef} className="max-w-5xl mx-auto w-full space-y-16 my-auto">
+      <div
+        ref={contentRef}
+        className="max-w-5xl mx-auto w-full space-y-16 my-auto"
+      >
         {/* Section Headline */}
         <div className="space-y-4 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono-tech text-indigo-400 uppercase tracking-widest">
@@ -109,23 +121,23 @@ export function ContactSection() {
             segments={[
               { text: "Let's build something", lineBreakAfter: true },
               {
-                text: 'remarkable together.',
+                text: "remarkable together.",
                 className:
-                  'text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300',
+                  "text-transparent bg-clip-text bg-gradient-to-r from-indigo-300 via-purple-300 to-pink-300",
               },
             ]}
           />
 
           <p className="text-sm sm:text-base text-neutral-400 font-light max-w-xl">
-            Have a project in mind or seeking technical leadership? Send a brief inquiry below.
-            We typically respond within 24 hours.
+            Have a project in mind or seeking technical leadership? Send a brief
+            inquiry below. We typically respond within 24 hours.
           </p>
         </div>
 
         {/* Interactive Inquiry Terminal Form */}
         <form
           onSubmit={handleSubmit}
-          className="p-8 sm:p-12 rounded-3xl border border-neutral-800/80 bg-neutral-950/75 backdrop-blur-xl space-y-8 relative"
+          className="p-8 sm:p-12 rounded-3xl border border-neutral-800/80 bg-neutral-950/90 space-y-8 relative"
         >
           <Crosshair className="absolute top-4 left-4" size={12} />
           <Crosshair className="absolute top-4 right-4" size={12} />
@@ -139,7 +151,7 @@ export function ContactSection() {
             </label>
             <div className="flex flex-wrap gap-2.5">
               {SERVICES_OPTIONS.map((service) => {
-                const isSelected = formData.service === service
+                const isSelected = formData.service === service;
                 return (
                   <button
                     key={service}
@@ -147,13 +159,13 @@ export function ContactSection() {
                     onClick={() => setFormData({ ...formData, service })}
                     className={`px-4 py-2 rounded-xl text-xs font-mono-tech transition-all duration-200 border ${
                       isSelected
-                        ? 'bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-950'
-                        : 'bg-neutral-900/60 text-neutral-400 border-neutral-800 hover:border-neutral-700 hover:text-neutral-200'
+                        ? "bg-indigo-600 text-white border-indigo-500 shadow-md shadow-indigo-950"
+                        : "bg-neutral-900/60 text-neutral-400 border-neutral-800 hover:border-neutral-700 hover:text-neutral-200"
                     }`}
                   >
                     {service}
                   </button>
-                )
+                );
               })}
             </div>
           </div>
@@ -165,7 +177,7 @@ export function ContactSection() {
             </label>
             <div className="flex flex-wrap gap-2.5">
               {BUDGET_OPTIONS.map((budget) => {
-                const isSelected = formData.budget === budget
+                const isSelected = formData.budget === budget;
                 return (
                   <button
                     key={budget}
@@ -173,13 +185,13 @@ export function ContactSection() {
                     onClick={() => setFormData({ ...formData, budget })}
                     className={`px-4 py-2 rounded-xl text-xs font-mono-tech transition-all duration-200 border ${
                       isSelected
-                        ? 'bg-purple-600 text-white border-purple-500 shadow-md shadow-purple-950'
-                        : 'bg-neutral-900/60 text-neutral-400 border-neutral-800 hover:border-neutral-700 hover:text-neutral-200'
+                        ? "bg-purple-600 text-white border-purple-500 shadow-md shadow-purple-950"
+                        : "bg-neutral-900/60 text-neutral-400 border-neutral-800 hover:border-neutral-700 hover:text-neutral-200"
                     }`}
                   >
                     {budget}
                   </button>
-                )
+                );
               })}
             </div>
           </div>
@@ -187,7 +199,10 @@ export function ContactSection() {
           {/* Text Inputs */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
             <div className="space-y-2">
-              <label htmlFor="inquiry-name" className="text-xs font-mono-tech text-neutral-400 uppercase">
+              <label
+                htmlFor="inquiry-name"
+                className="text-xs font-mono-tech text-neutral-400 uppercase"
+              >
                 Your Name:
               </label>
               <input
@@ -196,13 +211,18 @@ export function ContactSection() {
                 required
                 placeholder="e.g. Alex Morgan"
                 value={formData.name}
-                onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, name: e.target.value })
+                }
                 className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-mono-tech transition-colors"
               />
             </div>
 
             <div className="space-y-2">
-              <label htmlFor="inquiry-email" className="text-xs font-mono-tech text-neutral-400 uppercase">
+              <label
+                htmlFor="inquiry-email"
+                className="text-xs font-mono-tech text-neutral-400 uppercase"
+              >
                 Email Address:
               </label>
               <input
@@ -211,7 +231,9 @@ export function ContactSection() {
                 required
                 placeholder="alex@company.com"
                 value={formData.email}
-                onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                onChange={(e) =>
+                  setFormData({ ...formData, email: e.target.value })
+                }
                 className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-mono-tech transition-colors"
               />
             </div>
@@ -219,7 +241,10 @@ export function ContactSection() {
 
           {/* Message Input */}
           <div className="space-y-2">
-            <label htmlFor="inquiry-message" className="text-xs font-mono-tech text-neutral-400 uppercase">
+            <label
+              htmlFor="inquiry-message"
+              className="text-xs font-mono-tech text-neutral-400 uppercase"
+            >
               Project Description / Goals:
             </label>
             <textarea
@@ -228,7 +253,9 @@ export function ContactSection() {
               required
               placeholder="Tell us about your project vision, timeline, and goals..."
               value={formData.message}
-              onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+              onChange={(e) =>
+                setFormData({ ...formData, message: e.target.value })
+              }
               className="w-full px-4 py-3 rounded-xl bg-neutral-900/80 border border-neutral-800 focus:border-indigo-500 focus:outline-none text-sm text-neutral-100 placeholder-neutral-600 font-mono-tech transition-colors resize-none"
             />
           </div>
@@ -241,17 +268,21 @@ export function ContactSection() {
                 className="px-8 py-4 rounded-full bg-neutral-100 text-neutral-950 font-display font-bold text-sm uppercase tracking-wider hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.35)] transition-all duration-300"
                 data-cursor-text="SEND"
               >
-                {isSubmitted ? 'Inquiry Dispatched ✓' : <CharacterRoll text="Dispatch Inquiry ↗" isUppercase />}
+                {isSubmitted ? (
+                  "Inquiry Dispatched ✓"
+                ) : (
+                  <CharacterRoll text="Dispatch Inquiry ↗" isUppercase />
+                )}
               </button>
             </Magnetic>
 
             <div className="text-xs font-mono-tech text-neutral-400 flex items-center gap-4">
               <span>Or direct email:</span>
               <a
-                href="mailto:hello@trionn-portfolio.com"
+                href="mailto:handiqueprogyan2001@gmail.com"
                 className="text-indigo-400 hover:text-indigo-300 underline underline-offset-4"
               >
-                hello@portfolio.io
+                handiqueprogyan2001@gmail.com
               </a>
             </div>
           </div>
@@ -262,7 +293,10 @@ export function ContactSection() {
       <footer className="max-w-6xl mx-auto w-full pt-20 mt-16 border-t border-neutral-900 space-y-8">
         <div className="flex flex-col sm:flex-row items-center justify-between gap-6 text-xs font-mono-tech text-neutral-500">
           <div>
-            <span>&copy; {new Date().getFullYear()} Creative Studio. All Rights Reserved.</span>
+            <span>
+              &copy; {new Date().getFullYear()} Creative Studio. All Rights
+              Reserved.
+            </span>
           </div>
 
           <div className="flex items-center gap-6">
@@ -291,5 +325,5 @@ export function ContactSection() {
         </div>
       </footer>
     </section>
-  )
+  );
 }

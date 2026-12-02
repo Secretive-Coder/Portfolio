@@ -87,9 +87,43 @@ export function SphereGalleryStage({
   }, [activeIndex, focusTrigger, points])
 
   useEffect(() => {
+    const stage = stageRef.current
+    if (!stage) return
+
     let animationFrameId = 0
+    let isInView = true
+
+    const paintSphere = (): void => {
+      const cosX = Math.cos(rotRef.current.x)
+      const sinX = Math.sin(rotRef.current.x)
+      const cosY = Math.cos(rotRef.current.y)
+      const sinY = Math.sin(rotRef.current.y)
+
+      points.forEach((pt, idx) => {
+        const el = cardRefs.current[idx]
+        if (!el) return
+
+        const x1 = pt.x * cosY + pt.z * sinY
+        const z1 = -pt.x * sinY + pt.z * cosY
+        const y2 = pt.y * cosX - z1 * sinX
+        const z2 = pt.y * sinX + z1 * cosX
+
+        const depthRatio = (z2 + SPHERE_RADIUS) / (SPHERE_RADIUS * 2)
+        const scale = 0.52 + depthRatio * 0.56
+        const opacity = 0.16 + depthRatio * 0.84
+
+        el.style.transform = `translate3d(${x1.toFixed(1)}px, ${y2.toFixed(1)}px, ${z2.toFixed(1)}px) scale(${scale.toFixed(3)})`
+        el.style.opacity = opacity.toFixed(3)
+        el.style.zIndex = String(Math.round(depthRatio * 100))
+      })
+    }
 
     const renderFrame = (): void => {
+      if (!isInView) {
+        animationFrameId = 0
+        return
+      }
+
       if (!isDraggingRef.current) {
         if (targetRotRef.current) {
           const dx = targetRotRef.current.x - rotRef.current.x
@@ -105,42 +139,36 @@ export function SphereGalleryStage({
           rotRef.current.x += velRef.current.x
           rotRef.current.y += velRef.current.y
 
-          // Clamp pitch slightly & apply momentum damping back to gentle drift
           rotRef.current.x = Math.max(-1.1, Math.min(1.1, rotRef.current.x))
           velRef.current.x *= 0.94
           velRef.current.y = velRef.current.y * 0.94 + 0.0022 * 0.06
         }
       }
 
-      const cosX = Math.cos(rotRef.current.x)
-      const sinX = Math.sin(rotRef.current.x)
-      const cosY = Math.cos(rotRef.current.y)
-      const sinY = Math.sin(rotRef.current.y)
-
-      points.forEach((pt, idx) => {
-        const el = cardRefs.current[idx]
-        if (!el) return
-
-        // Rotate around Y then X
-        const x1 = pt.x * cosY + pt.z * sinY
-        const z1 = -pt.x * sinY + pt.z * cosY
-        const y2 = pt.y * cosX - z1 * sinX
-        const z2 = pt.y * sinX + z1 * cosX
-
-        const depthRatio = (z2 + SPHERE_RADIUS) / (SPHERE_RADIUS * 2) // 0 (back) -> 1 (front)
-        const scale = 0.52 + depthRatio * 0.56
-        const opacity = 0.16 + depthRatio * 0.84
-
-        el.style.transform = `translate3d(${x1.toFixed(1)}px, ${y2.toFixed(1)}px, ${z2.toFixed(1)}px) scale(${scale.toFixed(3)})`
-        el.style.opacity = opacity.toFixed(3)
-        el.style.zIndex = String(Math.round(depthRatio * 100))
-      })
-
+      paintSphere()
       animationFrameId = requestAnimationFrame(renderFrame)
     }
 
+    paintSphere()
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries[0]?.isIntersecting ?? true
+        isInView = visible
+        if (visible && animationFrameId === 0) {
+          animationFrameId = requestAnimationFrame(renderFrame)
+        }
+      },
+      { rootMargin: '150px' }
+    )
+
+    observer.observe(stage)
     animationFrameId = requestAnimationFrame(renderFrame)
-    return () => cancelAnimationFrame(animationFrameId)
+
+    return () => {
+      observer.disconnect()
+      if (animationFrameId !== 0) cancelAnimationFrame(animationFrameId)
+    }
   }, [points, prefersReducedMotion])
 
   const handlePointerDown = (event: React.PointerEvent<HTMLDivElement>): void => {

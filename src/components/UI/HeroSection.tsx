@@ -18,9 +18,6 @@ export function HeroSection() {
   const [activeIndex, setActiveIndex] = useState<number>(0);
   const [focusTrigger, setFocusTrigger] = useState<number>(0);
 
-  const activeFrame =
-    HERO_GALLERY_FRAMES[activeIndex] ?? HERO_GALLERY_FRAMES[0];
-
   const handleSelectFrame = (index: number): void => {
     setActiveIndex(index);
     setFocusTrigger((prev) => prev + 1);
@@ -125,80 +122,23 @@ export function HeroSection() {
           />
         </div>
 
-        {/* Right: Editorial Identity + Clickable Number Matrix + Live Record Panel */}
-        <div className="lg:col-span-5 space-y-7">
-          <div className="space-y-3">
+        {/* Right: Editorial Identity + Primary CTAs */}
+        <div className="lg:col-span-5 space-y-8">
+          <div className="space-y-4">
             <p className="text-xs font-mono-tech uppercase tracking-[0.28em] text-indigo-400 flex items-center gap-2">
               <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
               Software Developer &amp; Creative Technologist
             </p>
             <h1 className="text-4xl sm:text-5xl xl:text-6xl font-display font-extrabold uppercase tracking-[-0.03em] text-neutral-100 leading-[0.96]">
               Engineered to{" "}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-200 via-purple-200 to-amber-100">
+              <span className="text-transparent bg-clip-text bg-linear-to-r from-indigo-200 via-purple-200 to-amber-100">
                 mean something.
               </span>
             </h1>
-          </div>
-
-          {/* Clickable Number Matrix */}
-          <div className="space-y-2.5">
-            <div className="flex items-center justify-between text-[10px] font-mono-tech uppercase tracking-widest text-neutral-500">
-              <span>Index Matrix</span>
-              <span>
-                {activeFrame.index} /{" "}
-                {String(HERO_GALLERY_FRAMES.length).padStart(2, "0")}
-              </span>
-            </div>
-            <div
-              role="group"
-              aria-label="Gallery frame index matrix"
-              className="grid grid-cols-6 gap-2"
-            >
-              {HERO_GALLERY_FRAMES.map((frame, idx) => {
-                const isSelected = idx === activeIndex;
-                return (
-                  <button
-                    key={frame.id}
-                    type="button"
-                    onClick={() => handleSelectFrame(idx)}
-                    aria-pressed={isSelected}
-                    className={`py-2 rounded-lg border text-xs font-mono-tech transition-all duration-200 ${
-                      isSelected
-                        ? "bg-indigo-600 text-white border-indigo-400 shadow-[0_0_16px_rgba(99,102,241,0.45)]"
-                        : "bg-neutral-950/70 text-neutral-400 border-neutral-800 hover:border-neutral-600 hover:text-neutral-200"
-                    }`}
-                  >
-                    {frame.index}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Live Record Panel */}
-          <div className="relative p-5 rounded-2xl border border-neutral-800/80 bg-neutral-950/75 backdrop-blur-xl space-y-3">
-            <Crosshair className="absolute top-3 left-3" size={10} />
-            <Crosshair className="absolute top-3 right-3" size={10} />
-            <div className="flex items-center justify-between text-[11px] font-mono-tech text-indigo-400 uppercase tracking-widest pt-1">
-              <span>LIVE RECORD #{activeFrame.index}</span>
-              <span className="text-neutral-500">
-                {activeFrame.category} · {activeFrame.year}
-              </span>
-            </div>
-            <h2 className="text-xl sm:text-2xl font-display font-bold text-neutral-100">
-              {activeFrame.title}
-            </h2>
-            <p className="text-xs sm:text-sm text-neutral-400 font-light leading-relaxed">
-              {activeFrame.caption}
+            <p className="text-sm sm:text-base text-neutral-400 font-light leading-relaxed max-w-md pt-2">
+              Designing for longevity &mdash; clarity first, craft always, built
+              to scale.
             </p>
-            <div className="pt-1">
-              <a
-                href={activeFrame.href}
-                className="inline-flex items-center gap-2 text-xs font-mono-tech uppercase tracking-wider text-indigo-300 hover:text-white transition-colors"
-              >
-                <CharacterRoll text="Jump to Section ↗" isUppercase />
-              </a>
-            </div>
           </div>
 
           {/* Primary CTAs */}

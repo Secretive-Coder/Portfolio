@@ -43,7 +43,7 @@ export function ManifestoSection() {
     if (!container || wordsRef.current.length === 0) return
 
     if (prefersReducedMotion) {
-      gsap.set(wordsRef.current, { opacity: 1, color: '#ffffff' })
+      gsap.set(wordsRef.current, { opacity: 1 })
       gsap.set(pillarsRef.current, { opacity: 1, y: 0 })
       return
     }
@@ -51,10 +51,9 @@ export function ManifestoSection() {
     const ctx = gsap.context(() => {
       gsap.fromTo(
         wordsRef.current,
-        { opacity: 0.16, color: '#4b5563' },
+        { opacity: 0.22 },
         {
           opacity: 1,
-          color: '#ffffff',
           stagger: 0.08,
           scrollTrigger: {
             trigger: container,
@@ -90,7 +89,7 @@ export function ManifestoSection() {
     <section
       id="manifesto"
       ref={containerRef}
-      className="relative min-h-screen w-full flex flex-col justify-center px-6 md:px-16 lg:px-24 py-32 border-b border-neutral-900 bg-[#060608]/90 backdrop-blur-[2px]"
+      className="relative min-h-screen w-full flex flex-col justify-center px-6 md:px-16 lg:px-24 py-32 border-b border-neutral-900 bg-[#060608]"
     >
       <Crosshair className="absolute top-12 left-6 hidden md:block" size={14} />
       <Crosshair className="absolute top-12 right-6 hidden md:block" size={14} />
@@ -130,8 +129,8 @@ export function ManifestoSection() {
                 ref={(el) => {
                   if (el) wordsRef.current[idx] = el
                 }}
-                className={`inline-block mr-[0.26em] transition-colors ${
-                  isSpecial ? 'text-indigo-300' : ''
+                className={`inline-block mr-[0.26em] ${
+                  isSpecial ? 'text-indigo-300' : 'text-white'
                 }`}
               >
                 {word}
@@ -148,7 +147,7 @@ export function ManifestoSection() {
               ref={(el) => {
                 if (el) pillarsRef.current[idx] = el
               }}
-              className="relative p-8 rounded-2xl border border-neutral-800/80 bg-neutral-950/50 backdrop-blur-sm space-y-4 hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 group overflow-hidden"
+              className="relative p-8 rounded-2xl border border-neutral-800/80 bg-neutral-950/85 space-y-4 hover:border-indigo-500/40 hover:-translate-y-1 transition-all duration-300 group overflow-hidden"
             >
               <div
                 aria-hidden="true"

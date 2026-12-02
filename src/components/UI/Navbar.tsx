@@ -136,7 +136,7 @@ export function Navbar() {
           <div className="hidden sm:flex items-center gap-4 pl-1">
             {/* GitHub */}
             <a
-              href="https://github.com/your_username_here"
+              href="https://github.com/Secretive-Coder"
               target="_blank"
               rel="noopener noreferrer"
               className="text-neutral-300 hover:text-white transition-all duration-300 hover:scale-110 flex items-center justify-center"
@@ -158,7 +158,7 @@ export function Navbar() {
 
             {/* LinkedIn */}
             <a
-              href="https://linkedin.com/in/your_profile_here"
+              href="https://www.linkedin.com/in/progyan-pratim-handique-ab667933b"
               target="_blank"
               rel="noopener noreferrer"
               className="text-neutral-300 hover:text-white transition-all duration-300 hover:scale-110 flex items-center justify-center"
@@ -178,14 +178,12 @@ export function Navbar() {
               </svg>
             </a>
 
-            {/* WhatsApp */}
+            {/* Mail */}
             <a
-              href="https://wa.me/your_number_here"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="mailto:handiqueprogyan2001@gmail.com"
               className="text-neutral-300 hover:text-white transition-all duration-300 hover:scale-110 flex items-center justify-center"
-              data-cursor-text="WHATSAPP"
-              aria-label="WhatsApp"
+              data-cursor-text="MAIL"
+              aria-label="Email"
             >
               <svg
                 className="w-5 h-5 fill-none stroke-current"
@@ -195,31 +193,8 @@ export function Navbar() {
                 strokeLinejoin="round"
                 xmlns="http://www.w3.org/2000/svg"
               >
-                <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
-                <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
-              </svg>
-            </a>
-
-            {/* Instagram */}
-            <a
-              href="https://instagram.com/your_username_here"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-neutral-300 hover:text-white transition-all duration-300 hover:scale-110 flex items-center justify-center"
-              data-cursor-text="INSTAGRAM"
-              aria-label="Instagram"
-            >
-              <svg
-                className="w-5 h-5 fill-none stroke-current"
-                viewBox="0 0 24 24"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                xmlns="http://www.w3.org/2000/svg"
-              >
-                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
-                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
               </svg>
             </a>
           </div>

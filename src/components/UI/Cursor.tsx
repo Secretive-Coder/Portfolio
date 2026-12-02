@@ -12,6 +12,7 @@ export function Cursor() {
   const [badgeText, setBadgeText] = useState<string>('')
   const [isVisible, setIsVisible] = useState<boolean>(false)
   const isVisibleRef = useRef<boolean>(false)
+  const lastInteractiveRef = useRef<HTMLElement | null>(null)
   const prefersReducedMotion = useReducedMotion()
 
   useEffect(() => {
@@ -39,6 +40,9 @@ export function Cursor() {
       const interactiveEl = target?.closest(
         'a, button, [data-cursor], [data-cursor-text]'
       ) as HTMLElement | null
+
+      if (interactiveEl === lastInteractiveRef.current) return
+      lastInteractiveRef.current = interactiveEl
 
       if (interactiveEl) {
         setIsHovered(true)

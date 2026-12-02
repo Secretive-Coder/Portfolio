@@ -161,7 +161,7 @@ export function ServicesSection() {
                 <div
                   key={`detail-${service.id}`}
                   role="tabpanel"
-                  className="relative p-8 md:p-12 rounded-3xl border border-neutral-800/90 bg-neutral-950/80 backdrop-blur-xl space-y-8 animate-fadeIn"
+                  className="relative p-8 md:p-12 rounded-3xl border border-neutral-800/90 bg-neutral-950/90 space-y-8 animate-fadeIn"
                 >
                   <Crosshair className="absolute top-4 left-4" size={12} />
                   <Crosshair className="absolute top-4 right-4" size={12} />
