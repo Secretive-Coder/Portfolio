@@ -60,12 +60,21 @@ function escapeHtml(text: string): string {
     .replaceAll("'", '&#39;')
 }
 
+interface NodeProcessLike {
+  readonly env?: Record<string, string | undefined>
+}
+
+function getEnv(key: string): string | undefined {
+  const proc = (globalThis as { readonly process?: NodeProcessLike }).process
+  return proc?.env?.[key]
+}
+
 /**
  * Vercel Serverless Function (`POST /api/contact`) that forwards portfolio
  * inquiries to the owner's inbox via the Resend REST API.
  */
 export async function POST(request: Request): Promise<Response> {
-  const apiKey = process.env.RESEND_API_KEY
+  const apiKey = getEnv('RESEND_API_KEY')
   if (!apiKey) {
     return jsonResponse(
       { error: 'Email service is not configured. Set RESEND_API_KEY in environment variables.' },
@@ -88,9 +97,9 @@ export async function POST(request: Request): Promise<Response> {
     )
   }
 
-  const toEmail = process.env.CONTACT_TO_EMAIL ?? 'handiqueprogyan2001@gmail.com'
+  const toEmail = getEnv('CONTACT_TO_EMAIL') ?? 'handiqueprogyan2001@gmail.com'
   const fromEmail =
-    process.env.RESEND_FROM_EMAIL ?? 'Portfolio Inquiry <onboarding@resend.dev>'
+    getEnv('RESEND_FROM_EMAIL') ?? 'Portfolio Inquiry <onboarding@resend.dev>'
 
   const html = `
     <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; background: #0a0a0f; color: #f3f3f6; border: 1px solid #262633; border-radius: 12px;">
