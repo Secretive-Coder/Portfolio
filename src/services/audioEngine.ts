@@ -18,7 +18,7 @@ class AudioEngine {
 
     // Master Gain & Limiter
     this.masterGain = this.ctx.createGain()
-    this.masterGain.gain.setValueAtTime(0.06, this.ctx.currentTime)
+    this.masterGain.gain.setValueAtTime(0.45, this.ctx.currentTime)
     this.masterGain.connect(this.ctx.destination)
   }
 
@@ -47,7 +47,7 @@ class AudioEngine {
     // Ambient gain node for smooth fade-in/out
     this.ambientGain = this.ctx.createGain()
     this.ambientGain.gain.setValueAtTime(0.0001, this.ctx.currentTime)
-    this.ambientGain.gain.exponentialRampToValueAtTime(0.7, this.ctx.currentTime + 0.8)
+    this.ambientGain.gain.exponentialRampToValueAtTime(0.22, this.ctx.currentTime + 0.8)
     this.ambientGain.connect(filter)
 
     // Harmonic Frequencies: C2 (65.41Hz), G2 (98.0Hz), C3 (130.81Hz), E3 (164.81Hz)
@@ -135,8 +135,71 @@ class AudioEngine {
     osc.frequency.setValueAtTime(pitch, now)
     osc.frequency.exponentialRampToValueAtTime(pitch * 0.5, now + 0.05)
 
-    gain.gain.setValueAtTime(0.08, now)
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.05)
+    gain.gain.setValueAtTime(0.28, now)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.06)
+
+    osc.connect(gain)
+    gain.connect(this.masterGain)
+
+    osc.start(now)
+    osc.stop(now + 0.07)
+  }
+
+  public getIsPlaying(): boolean {
+    return this.isPlaying
+  }
+
+  /**
+   * Plays a soft pentatonic harmonic tick when hovering a sphere frame.
+   * Only fires once the AudioContext is unlocked by a prior user gesture.
+   */
+  public playHoverTick(index: number): void {
+    if (!this.ctx || !this.masterGain || this.ctx.state !== 'running') return
+
+    const scale = [523.25, 587.33, 659.25, 783.99, 880, 1046.5]
+    const freq = scale[Math.abs(index) % scale.length] ?? 523.25
+    const now = this.ctx.currentTime
+
+    const osc = this.ctx.createOscillator()
+    const gain = this.ctx.createGain()
+
+    osc.type = 'sine'
+    osc.frequency.setValueAtTime(freq, now)
+
+    gain.gain.setValueAtTime(0.18, now)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.09)
+
+    osc.connect(gain)
+    gain.connect(this.masterGain)
+
+    osc.start(now)
+    osc.stop(now + 0.1)
+  }
+
+  /**
+   * Plays a subtle kinetic ratchet tick while dragging the 3D sphere.
+   */
+  public playSphereTick(speed: number): void {
+    this.initContext()
+    if (!this.ctx || !this.masterGain) return
+
+    if (this.ctx.state === 'suspended') {
+      void this.ctx.resume()
+    }
+
+    const now = this.ctx.currentTime + 0.005
+    const clampedSpeed = Math.min(1, Math.max(0.1, speed / 35))
+    const freq = 240 + clampedSpeed * 280
+
+    const osc = this.ctx.createOscillator()
+    const gain = this.ctx.createGain()
+
+    osc.type = 'triangle'
+    osc.frequency.setValueAtTime(freq, now)
+    osc.frequency.exponentialRampToValueAtTime(freq * 0.7, now + 0.05)
+
+    gain.gain.setValueAtTime(0.18 + clampedSpeed * 0.16, now)
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055)
 
     osc.connect(gain)
     gain.connect(this.masterGain)
@@ -145,8 +208,40 @@ class AudioEngine {
     osc.stop(now + 0.06)
   }
 
-  public getIsPlaying(): boolean {
-    return this.isPlaying
+  /**
+   * Plays a warm harmonic two-note chime when selecting a sphere frame.
+   */
+  public playFocusChime(index: number): void {
+    this.initContext()
+    if (!this.ctx || !this.masterGain) return
+
+    if (this.ctx.state === 'suspended') {
+      void this.ctx.resume()
+    }
+
+    const scale = [392.0, 440.0, 523.25, 587.33, 659.25, 783.99]
+    const baseFreq = scale[Math.abs(index) % scale.length] ?? 440.0
+    const now = this.ctx.currentTime + 0.005
+
+    ;[baseFreq, baseFreq * 1.5].forEach((freq, step) => {
+      if (!this.ctx || !this.masterGain) return
+      const startAt = now + step * 0.05
+      const osc = this.ctx.createOscillator()
+      const gain = this.ctx.createGain()
+
+      osc.type = 'sine'
+      osc.frequency.setValueAtTime(freq, startAt)
+
+      gain.gain.setValueAtTime(0.0001, startAt)
+      gain.gain.linearRampToValueAtTime(0.26, startAt + 0.015)
+      gain.gain.exponentialRampToValueAtTime(0.0001, startAt + 0.3)
+
+      osc.connect(gain)
+      gain.connect(this.masterGain)
+
+      osc.start(startAt)
+      osc.stop(startAt + 0.32)
+    })
   }
 }
 
