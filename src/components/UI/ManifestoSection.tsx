@@ -60,17 +60,19 @@ export function ManifestoSection() {
 
   useEffect(() => {
     const container = containerRef.current;
-    if (!container || wordsRef.current.length === 0) return;
+    const words = wordsRef.current.filter(Boolean);
+    const pillars = pillarsRef.current.filter(Boolean);
+    if (!container || words.length === 0) return;
 
     if (prefersReducedMotion) {
-      gsap.set(wordsRef.current, { opacity: 1 });
-      gsap.set(pillarsRef.current, { opacity: 1, y: 0 });
+      gsap.set(words, { opacity: 1 });
+      if (pillars.length > 0) gsap.set(pillars, { opacity: 1, y: 0 });
       return;
     }
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        wordsRef.current,
+        words,
         { opacity: 0.22 },
         {
           opacity: 1,
@@ -84,22 +86,24 @@ export function ManifestoSection() {
         },
       );
 
-      gsap.fromTo(
-        pillarsRef.current,
-        { opacity: 0, y: 36 },
-        {
-          opacity: 1,
-          y: 0,
-          stagger: 0.12,
-          duration: 0.85,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: pillarsRef.current[0],
-            start: "top 86%",
-            once: true,
+      if (pillars.length > 0) {
+        gsap.fromTo(
+          pillars,
+          { opacity: 0, y: 36 },
+          {
+            opacity: 1,
+            y: 0,
+            stagger: 0.12,
+            duration: 0.85,
+            ease: "power3.out",
+            scrollTrigger: {
+              trigger: pillars[0],
+              start: "top 86%",
+              once: true,
+            },
           },
-        },
-      );
+        );
+      }
     }, container);
 
     return () => ctx.revert();
