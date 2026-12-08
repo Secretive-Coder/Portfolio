@@ -1,65 +1,95 @@
-import { useEffect, useState } from 'react'
-import { useNavigate, useRouterState } from '@tanstack/react-router'
-import { CharacterRoll } from '../Common/CharacterRoll'
-import { Crosshair } from '../Common/Crosshair'
-import { Magnetic } from '../Common/Magnetic'
-import { useAmbientAudio } from '../../hooks/useAmbientAudio'
+import { useEffect, useRef, useState } from "react";
+import { useNavigate, useRouterState } from "@tanstack/react-router";
+import { CharacterRoll } from "../Common/CharacterRoll";
+import { Crosshair } from "../Common/Crosshair";
+import { Magnetic } from "../Common/Magnetic";
+import { useAmbientAudio } from "../../hooks/useAmbientAudio";
+import { audioEngine } from "../../services/audioEngine";
 
 interface NavLinkItem {
-  readonly label: string
-  readonly href: string
-  readonly index: string
+  readonly label: string;
+  readonly href: string;
+  readonly index: string;
 }
 
 const NAV_LINKS: readonly NavLinkItem[] = [
-  { index: '01', label: 'Intro', href: '#manifesto' },
-  { index: '02', label: 'Work', href: '#projects' },
-  { index: '03', label: 'Services', href: '#services' },
-  { index: '04', label: 'Metrics', href: '#metrics' },
-  { index: '05', label: 'Contact', href: '#contact' },
-]
+  { index: "01", label: "Intro", href: "#manifesto" },
+  { index: "02", label: "Work", href: "#projects" },
+  { index: "03", label: "Services", href: "#services" },
+  { index: "04", label: "Metrics", href: "#metrics" },
+  { index: "05", label: "Contact", href: "#contact" },
+];
 
 export function Navbar() {
-  const { isAudioActive, toggleAudio } = useAmbientAudio()
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false)
-  const navigate = useNavigate()
-  const pathname = useRouterState({ select: (state) => state.location.pathname })
+  const { isAudioActive, toggleAudio } = useAmbientAudio();
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
+  const eqBarRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const navigate = useNavigate();
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
+
+  useEffect(() => {
+    if (!isAudioActive) {
+      eqBarRefs.current.forEach((bar, idx) => {
+        if (!bar) return;
+        bar.style.height = idx === 1 ? "8px" : "4px";
+      });
+      return;
+    }
+
+    let rafId = 0;
+    const animateEq = (): void => {
+      const { bass, mid, treble } = audioEngine.getFrequencyBands();
+      const levels = [bass, mid, treble];
+      eqBarRefs.current.forEach((bar, idx) => {
+        if (!bar) return;
+        const energy = levels[idx] ?? 0;
+        const heightPx = 4 + Math.min(1, energy * 2.2) * 11;
+        bar.style.height = `${heightPx.toFixed(1)}px`;
+      });
+      rafId = requestAnimationFrame(animateEq);
+    };
+
+    rafId = requestAnimationFrame(animateEq);
+    return () => cancelAnimationFrame(rafId);
+  }, [isAudioActive]);
 
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent): void => {
-      if (event.key === 'Escape' && isMobileMenuOpen) {
-        setIsMobileMenuOpen(false)
+      if (event.key === "Escape" && isMobileMenuOpen) {
+        setIsMobileMenuOpen(false);
       }
-    }
-    window.addEventListener('keydown', handleKeyDown)
-    return () => window.removeEventListener('keydown', handleKeyDown)
-  }, [isMobileMenuOpen])
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [isMobileMenuOpen]);
 
   const handleSectionNavigation = (
     event: React.MouseEvent<HTMLAnchorElement>,
-    href: string
+    href: string,
   ): void => {
-    setIsMobileMenuOpen(false)
-    if (pathname === '/') return
+    setIsMobileMenuOpen(false);
+    if (pathname === "/") return;
 
-    event.preventDefault()
-    void navigate({ to: '/' }).then(() => {
+    event.preventDefault();
+    void navigate({ to: "/" }).then(() => {
       setTimeout(() => {
-        const target = document.querySelector(href)
-        target?.scrollIntoView({ behavior: 'smooth' })
-      }, 120)
-    })
-  }
+        const target = document.querySelector(href);
+        target?.scrollIntoView({ behavior: "smooth" });
+      }, 120);
+    });
+  };
 
   return (
     <>
       <header className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-6 py-4 md:px-12 bg-[#050507]/75 backdrop-blur-xl border-b border-neutral-800/50 transition-all duration-300">
         <Crosshair
-          className="absolute bottom-[-6px] left-6 hidden md:block"
+          className="absolute -bottom-1.5 left-6 hidden md:block"
           size={10}
         />
         <Crosshair
-          className="absolute bottom-[-6px] right-6 hidden md:block"
+          className="absolute -bottom-1.5 right-6 hidden md:block"
           size={10}
         />
 
@@ -68,12 +98,12 @@ export function Navbar() {
           <Magnetic strength={0.25}>
             <a
               href="#hero"
-              onClick={(e) => handleSectionNavigation(e, '#hero')}
+              onClick={(e) => handleSectionNavigation(e, "#hero")}
               className="flex items-center gap-2.5 group"
               data-cursor-text="HOME"
             >
               <div className="w-7 h-7 rounded-lg border border-neutral-700 bg-neutral-900 flex items-center justify-center group-hover:border-indigo-500 transition-colors">
-                <span className="w-2 h-2 rounded-sm bg-gradient-to-tr from-indigo-500 to-purple-400 group-hover:scale-125 transition-transform" />
+                <span className="w-2 h-2 rounded-sm bg-linear-to-tr from-indigo-500 to-purple-400 group-hover:scale-125 transition-transform" />
               </div>
               <span className="font-display font-bold text-sm tracking-wider uppercase text-neutral-100 group-hover:text-white">
                 PORTFOLIO
@@ -83,7 +113,10 @@ export function Navbar() {
         </div>
 
         {/* Navigation Links with Character Roll Hover */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-8">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden md:flex items-center gap-8"
+        >
           {NAV_LINKS.map((link) => (
             <Magnetic key={link.href} strength={0.22}>
               <a
@@ -109,25 +142,28 @@ export function Navbar() {
               aria-pressed={isAudioActive}
               data-cursor-text="AUDIO"
             >
-              <span className="flex items-end gap-[2px] h-3">
+              <span className="flex items-end gap-0.5 h-3.5">
                 <span
-                  className={`w-[2px] bg-indigo-400 transition-all ${
-                    isAudioActive ? 'h-3 animate-pulse' : 'h-1'
-                  }`}
+                  ref={(el) => {
+                    eqBarRefs.current[0] = el;
+                  }}
+                  className="w-0.5 h-1 bg-indigo-400 transition-[height] duration-75"
                 />
                 <span
-                  className={`w-[2px] bg-purple-400 transition-all ${
-                    isAudioActive ? 'h-2 animate-bounce' : 'h-2'
-                  }`}
+                  ref={(el) => {
+                    eqBarRefs.current[1] = el;
+                  }}
+                  className="w-0.5 h-2 bg-purple-400 transition-[height] duration-75"
                 />
                 <span
-                  className={`w-[2px] bg-pink-400 transition-all ${
-                    isAudioActive ? 'h-3.5 animate-pulse' : 'h-1'
-                  }`}
+                  ref={(el) => {
+                    eqBarRefs.current[2] = el;
+                  }}
+                  className="w-0.5 h-1 bg-pink-400 transition-[height] duration-75"
                 />
               </span>
               <span className="text-[10px] tracking-wider uppercase">
-                {isAudioActive ? 'SOUND ON' : 'SOUND'}
+                {isAudioActive ? "SOUND ON" : "SOUND"}
               </span>
             </button>
           </Magnetic>
@@ -207,7 +243,7 @@ export function Navbar() {
             aria-expanded={isMobileMenuOpen}
             aria-controls="mobile-nav-drawer"
           >
-            {isMobileMenuOpen ? 'CLOSE' : 'MENU'}
+            {isMobileMenuOpen ? "CLOSE" : "MENU"}
           </button>
         </div>
       </header>
@@ -230,7 +266,9 @@ export function Navbar() {
                 className="flex items-baseline justify-between py-3 border-b border-neutral-900 text-3xl font-display font-bold uppercase tracking-tight text-neutral-100 hover:text-indigo-300 transition-colors"
               >
                 <span>{link.label}</span>
-                <span className="text-xs font-mono-tech text-indigo-400">{link.index}</span>
+                <span className="text-xs font-mono-tech text-indigo-400">
+                  {link.index}
+                </span>
               </a>
             ))}
           </nav>
@@ -241,12 +279,14 @@ export function Navbar() {
               onClick={toggleAudio}
               className="px-4 py-2 rounded-full border border-neutral-800 bg-neutral-900 text-xs font-mono-tech text-neutral-300 uppercase tracking-widest"
             >
-              {isAudioActive ? 'SOUND ON' : 'SOUND OFF'}
+              {isAudioActive ? "SOUND ON" : "SOUND OFF"}
             </button>
-            <span className="text-xs font-mono-tech text-neutral-500">EST. 2024</span>
+            <span className="text-xs font-mono-tech text-neutral-500">
+              EST. 2024
+            </span>
           </div>
         </div>
       )}
     </>
-  )
+  );
 }

@@ -99,12 +99,6 @@ export function HeroSection() {
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.8)]" />
           <span>AVAILABLE FOR SELECT COMMISSIONS</span>
         </div>
-
-        <div className="hidden sm:flex items-center gap-3 text-[11px] font-mono-tech text-neutral-500 uppercase tracking-widest">
-          <span>GALLERY: SPATIAL INDEX</span>
-          <span>·</span>
-          <span>DRAG OR SELECT MATRIX</span>
-        </div>
       </div>
 
       {/* Main Gallery: Faces-Inspired Split Stage */}
