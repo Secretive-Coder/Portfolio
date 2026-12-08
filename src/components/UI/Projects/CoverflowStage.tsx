@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { useReducedMotion } from "../../../hooks/useReducedMotion";
 import type { Project } from "../../../types/project";
@@ -17,6 +17,16 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
   const navigate = useNavigate();
   const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
 
+  const loopItems = useMemo(() => {
+    if (projects.length === 0) return [];
+    const repeatCount = Math.max(1, Math.ceil(9 / projects.length));
+    const expanded: Project[] = [];
+    for (let i = 0; i < repeatCount; i += 1) {
+      expanded.push(...projects);
+    }
+    return expanded;
+  }, [projects]);
+
   const offsetRef = useRef<number>(0);
   const velocityRef = useRef<number>(0);
   const isHoveredRef = useRef<boolean>(false);
@@ -26,7 +36,8 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
 
   useEffect(() => {
     let rafId = 0;
-    const total = projects.length;
+    const total = loopItems.length;
+    if (total === 0) return;
 
     const updateCards = (): void => {
       if (!isDraggingRef.current && !prefersReducedMotion) {
@@ -46,7 +57,7 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
         typeof window !== "undefined" && window.innerWidth < 640;
       const spacingX = isCompact ? 235 : 370;
 
-      projects.forEach((_, idx) => {
+      loopItems.forEach((_, idx) => {
         const el = cardRefs.current[idx];
         if (!el) return;
 
@@ -60,7 +71,7 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
           ? 0
           : Math.max(-36, Math.min(36, -delta * 24));
         const scale = Math.max(0.76, 1 - absDelta * 0.14);
-        const opacity = Math.max(0.28, 1 - absDelta * 0.38);
+        const opacity = Math.max(0, 1 - absDelta * 0.36);
 
         el.style.transform = `translate3d(${translateX.toFixed(1)}px, 0px, 0px) perspective(1200px) rotateY(${rotateY.toFixed(2)}deg) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
@@ -73,7 +84,7 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
 
     rafId = requestAnimationFrame(updateCards);
     return () => cancelAnimationFrame(rafId);
-  }, [projects, prefersReducedMotion]);
+  }, [loopItems, prefersReducedMotion]);
 
   const pointerIdRef = useRef<number | null>(null);
 
@@ -108,7 +119,8 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
       event.currentTarget.setPointerCapture(pointerIdRef.current);
     }
 
-    const total = projects.length;
+    const total = loopItems.length;
+    if (total === 0) return;
     const step = dx / 300;
     offsetRef.current = (offsetRef.current - step + total) % total;
     velocityRef.current = -step * 0.6;
@@ -147,7 +159,7 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
       className="relative w-full h-107.5 sm:h-122.5 flex items-center justify-center overflow-hidden select-none touch-none rounded-3xl"
     >
       <div className="relative w-full h-full flex items-center justify-center">
-        {projects.map((project, idx) => {
+        {loopItems.map((project, idx) => {
           const visibleTags = project.tags.slice(0, 4);
           const extraTagCount = project.tags.length - visibleTags.length;
           const hasLiveUrl = Boolean(
@@ -156,7 +168,7 @@ export function CoverflowStage({ projects }: CoverflowStageProps) {
 
           return (
             <div
-              key={project.id}
+              key={`${project.id}-${idx}`}
               ref={(el) => {
                 cardRefs.current[idx] = el;
               }}
