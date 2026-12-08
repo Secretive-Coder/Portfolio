@@ -16,6 +16,7 @@ interface SphereGalleryStageProps {
   readonly activeIndex: number;
   readonly focusTrigger: number;
   readonly onSelectFrame: (index: number) => void;
+  readonly enableAudioVisuals?: boolean;
 }
 
 const SPHERE_RADIUS = 230;
@@ -56,10 +57,18 @@ export function SphereGalleryStage({
   activeIndex,
   focusTrigger,
   onSelectFrame,
+  enableAudioVisuals = false,
 }: SphereGalleryStageProps) {
   const prefersReducedMotion = useReducedMotion();
   const stageRef = useRef<HTMLDivElement>(null);
+  const outerRingRef = useRef<HTMLDivElement>(null);
+  const innerRingRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const activeIndexRef = useRef<number>(activeIndex);
+
+  useEffect(() => {
+    activeIndexRef.current = activeIndex;
+  }, [activeIndex]);
 
   const points = useMemo(
     () => computeFibonacciSpherePoints(frames.length),
@@ -104,23 +113,39 @@ export function SphereGalleryStage({
       const sinX = Math.sin(rotRef.current.x);
       const cosY = Math.cos(rotRef.current.y);
       const sinY = Math.sin(rotRef.current.y);
+      const bins =
+        enableAudioVisuals && !prefersReducedMotion
+          ? audioEngine.getFrequencyBins(points.length)
+          : null;
 
       points.forEach((pt, idx) => {
         const el = cardRefs.current[idx];
         if (!el) return;
 
-        const x1 = pt.x * cosY + pt.z * sinY;
-        const z1 = -pt.x * sinY + pt.z * cosY;
-        const y2 = pt.y * cosX - z1 * sinX;
-        const z2 = pt.y * sinX + z1 * cosX;
+        const energy = bins ? (bins[idx] ?? 0) : 0;
+        const radialBoost = 1 + energy * 0.24;
 
-        const depthRatio = (z2 + SPHERE_RADIUS) / (SPHERE_RADIUS * 2);
-        const scale = 0.52 + depthRatio * 0.56;
+        const x1 = (pt.x * cosY + pt.z * sinY) * radialBoost;
+        const z1 = -pt.x * sinY + pt.z * cosY;
+        const y2 = (pt.y * cosX - z1 * sinX) * radialBoost;
+        const z2 = (pt.y * sinX + z1 * cosX) * radialBoost;
+
+        const depthRatio = Math.max(
+          0,
+          Math.min(1, (z2 + SPHERE_RADIUS) / (SPHERE_RADIUS * 2)),
+        );
+        const scale = (0.52 + depthRatio * 0.56) * (1 + energy * 0.16);
         const opacity = 0.16 + depthRatio * 0.84;
 
         el.style.transform = `translate3d(${x1.toFixed(1)}px, ${y2.toFixed(1)}px, ${z2.toFixed(1)}px) scale(${scale.toFixed(3)})`;
         el.style.opacity = opacity.toFixed(3);
         el.style.zIndex = String(Math.round(depthRatio * 100));
+        if (idx !== activeIndexRef.current) {
+          el.style.boxShadow =
+            energy > 0.22
+              ? `0 0 ${(14 + energy * 26).toFixed(0)}px rgba(129, 140, 248, ${(energy * 0.45).toFixed(2)})`
+              : "none";
+        }
       });
     };
 
@@ -129,6 +154,11 @@ export function SphereGalleryStage({
         animationFrameId = 0;
         return;
       }
+
+      const { bass, mid, overall } =
+        enableAudioVisuals && !prefersReducedMotion
+          ? audioEngine.getFrequencyBands()
+          : { bass: 0, mid: 0, overall: 0 };
 
       if (!isDraggingRef.current) {
         if (targetRotRef.current) {
@@ -142,13 +172,31 @@ export function SphereGalleryStage({
             velRef.current = { x: 0, y: prefersReducedMotion ? 0 : 0.0022 };
           }
         } else if (!prefersReducedMotion) {
+          const audioDrift = enableAudioVisuals ? 0.0022 + mid * 0.0045 : 0.0022;
           rotRef.current.x += velRef.current.x;
           rotRef.current.y += velRef.current.y;
 
           rotRef.current.x = Math.max(-1.1, Math.min(1.1, rotRef.current.x));
           velRef.current.x *= 0.94;
-          velRef.current.y = velRef.current.y * 0.94 + 0.0022 * 0.06;
+          velRef.current.y = velRef.current.y * 0.94 + audioDrift * 0.06;
         }
+      }
+
+      if (outerRingRef.current && enableAudioVisuals && !prefersReducedMotion) {
+        const outerScale = 1 + bass * 0.14;
+        outerRingRef.current.style.transform = `scale(${outerScale.toFixed(3)})`;
+        outerRingRef.current.style.borderColor = `rgba(129, 140, 248, ${(0.15 + overall * 0.55).toFixed(3)})`;
+        outerRingRef.current.style.boxShadow =
+          overall > 0.01
+            ? `0 0 ${(18 + bass * 42).toFixed(0)}px rgba(99, 102, 241, ${(overall * 0.35).toFixed(3)})`
+            : "none";
+      }
+
+      if (innerRingRef.current && enableAudioVisuals && !prefersReducedMotion) {
+        const innerScale = 1 + mid * 0.11;
+        const innerRot = (rotRef.current.y * 55) % 360;
+        innerRingRef.current.style.transform = `scale(${innerScale.toFixed(3)}) rotate(${innerRot.toFixed(1)}deg)`;
+        innerRingRef.current.style.borderColor = `rgba(192, 132, 252, ${(0.12 + mid * 0.45).toFixed(3)})`;
       }
 
       paintSphere();
@@ -175,7 +223,7 @@ export function SphereGalleryStage({
       observer.disconnect();
       if (animationFrameId !== 0) cancelAnimationFrame(animationFrameId);
     };
-  }, [points, prefersReducedMotion]);
+  }, [points, prefersReducedMotion, enableAudioVisuals]);
 
   const soundStepRef = useRef<number>(0);
 
@@ -201,9 +249,9 @@ export function SphereGalleryStage({
     soundStepRef.current += stepDist;
     lastPointerRef.current = { x: event.clientX, y: event.clientY };
 
-    if (soundStepRef.current >= 28) {
+    if (soundStepRef.current >= 36) {
       soundStepRef.current = 0;
-      audioEngine.playSphereTick(stepDist);
+      audioEngine.playLightningDrag(stepDist);
     }
 
     rotRef.current.y += dx * 0.0055;
@@ -237,14 +285,16 @@ export function SphereGalleryStage({
       className="relative w-full h-[460px] sm:h-[540px] flex items-center justify-center cursor-grab active:cursor-grabbing select-none touch-none overflow-hidden"
       style={{ perspective: "1100px" }}
     >
-      {/* Subtle orbital ring */}
+      {/* Audio-reactive orbital rings */}
       <div
+        ref={outerRingRef}
         aria-hidden="true"
-        className="pointer-events-none absolute w-[360px] h-[360px] sm:w-[440px] sm:h-[440px] rounded-full border border-indigo-500/15"
+        className="pointer-events-none absolute w-[360px] h-[360px] sm:w-[440px] sm:h-[440px] rounded-full border border-indigo-500/15 will-change-transform"
       />
       <div
+        ref={innerRingRef}
         aria-hidden="true"
-        className="pointer-events-none absolute w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] rounded-full border border-neutral-800/70 border-dashed"
+        className="pointer-events-none absolute w-[260px] h-[260px] sm:w-[320px] sm:h-[320px] rounded-full border border-neutral-800/70 border-dashed will-change-transform"
       />
 
       {/* 3D Sphere Nodes */}
