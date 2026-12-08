@@ -6,6 +6,7 @@ import { Crosshair } from "../Common/Crosshair";
 import { Magnetic } from "../Common/Magnetic";
 import { SplitTextReveal } from "../Common/SplitTextReveal";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
+import { submitInquiry } from "../../services/contactService";
 import type {
   BudgetRange,
   InquiryFormData,
@@ -49,7 +50,9 @@ export function ContactSection() {
     budget: "$10k - $25k",
     message: "",
   });
+  const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [isSubmitted, setIsSubmitted] = useState<boolean>(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -77,11 +80,18 @@ export function ContactSection() {
     return () => ctx.revert();
   }, [prefersReducedMotion]);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>): void => {
+  const handleSubmit = async (
+    e: React.FormEvent<HTMLFormElement>,
+  ): Promise<void> => {
     e.preventDefault();
-    setIsSubmitted(true);
-    setTimeout(() => {
-      setIsSubmitted(false);
+    if (isSubmitting) return;
+
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      await submitInquiry(formData);
+      setIsSubmitted(true);
       setFormData({
         name: "",
         email: "",
@@ -89,7 +99,18 @@ export function ContactSection() {
         budget: "$10k - $25k",
         message: "",
       });
-    }, 4000);
+      setTimeout(() => {
+        setIsSubmitted(false);
+      }, 4500);
+    } catch (error) {
+      const message =
+        error instanceof Error
+          ? error.message
+          : "Unable to send inquiry right now.";
+      setSubmitError(message);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -260,15 +281,28 @@ export function ContactSection() {
             />
           </div>
 
+          {/* Status Feedback */}
+          {submitError && (
+            <p
+              role="alert"
+              className="text-xs font-mono-tech text-rose-400 bg-rose-950/30 border border-rose-500/30 rounded-xl px-4 py-3"
+            >
+              {submitError}
+            </p>
+          )}
+
           {/* Submit Button & Direct Contacts */}
           <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-neutral-900">
             <Magnetic strength={0.25}>
               <button
                 type="submit"
-                className="px-8 py-4 rounded-full bg-neutral-100 text-neutral-950 font-sans font-normal text-sm uppercase tracking-wider hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.35)] transition-all duration-300"
+                disabled={isSubmitting}
+                className="px-8 py-4 rounded-full bg-neutral-100 text-neutral-950 font-sans font-normal text-sm uppercase tracking-wider hover:bg-white hover:shadow-[0_0_24px_rgba(255,255,255,0.35)] disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
                 data-cursor-text="SEND"
               >
-                {isSubmitted ? (
+                {isSubmitting ? (
+                  "Dispatching..."
+                ) : isSubmitted ? (
                   "Inquiry Dispatched ✓"
                 ) : (
                   <CharacterRoll text="Dispatch Inquiry ↗" isUppercase />
