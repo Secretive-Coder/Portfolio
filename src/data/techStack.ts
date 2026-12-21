@@ -30,7 +30,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'TypeScript',
     category: 'Frontend',
     accent: 'hover:border-sky-400/60 hover:shadow-[0_0_28px_rgba(56,189,248,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/typescript/typescript-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/typescript/typescript-original.svg',
     fallbackBadge: 'TS',
   },
   {
@@ -38,7 +38,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'JavaScript',
     category: 'Frontend',
     accent: 'hover:border-yellow-400/60 hover:shadow-[0_0_28px_rgba(250,204,21,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/javascript/javascript-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/javascript/javascript-original.svg',
     fallbackBadge: 'JS',
   },
   {
@@ -46,7 +46,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'React',
     category: 'Frontend',
     accent: 'hover:border-cyan-400/60 hover:shadow-[0_0_28px_rgba(34,211,238,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/react/react-original.svg',
     fallbackBadge: 'Re',
   },
   {
@@ -54,7 +54,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Next.js',
     category: 'Frontend',
     accent: 'hover:border-neutral-400/60 hover:shadow-[0_0_28px_rgba(255,255,255,0.14)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nextjs/nextjs-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nextjs/nextjs-original.svg',
     fallbackBadge: 'Nx',
   },
   {
@@ -62,7 +62,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'HTML5',
     category: 'Frontend',
     accent: 'hover:border-orange-400/60 hover:shadow-[0_0_28px_rgba(251,146,60,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/html5/html5-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/html5/html5-original.svg',
     fallbackBadge: 'H5',
   },
   {
@@ -70,7 +70,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'CSS3',
     category: 'Frontend',
     accent: 'hover:border-blue-400/60 hover:shadow-[0_0_28px_rgba(96,165,250,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/css3/css3-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/css3/css3-original.svg',
     fallbackBadge: 'C3',
   },
   {
@@ -78,7 +78,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Tailwind CSS',
     category: 'Frontend',
     accent: 'hover:border-teal-400/60 hover:shadow-[0_0_28px_rgba(45,212,191,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/tailwindcss/tailwindcss-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/tailwindcss/tailwindcss-original.svg',
     fallbackBadge: 'Tw',
   },
   {
@@ -86,7 +86,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Bootstrap',
     category: 'Frontend',
     accent: 'hover:border-purple-400/60 hover:shadow-[0_0_28px_rgba(192,132,252,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/bootstrap/bootstrap-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/bootstrap/bootstrap-original.svg',
     fallbackBadge: 'Bs',
   },
   {
@@ -94,7 +94,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Three.js',
     category: 'Frontend',
     accent: 'hover:border-indigo-400/60 hover:shadow-[0_0_28px_rgba(129,140,248,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/threejs/threejs-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/threejs/threejs-original.svg',
     fallbackBadge: '3D',
   },
 
@@ -104,7 +104,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Node.js',
     category: 'Backend',
     accent: 'hover:border-emerald-400/60 hover:shadow-[0_0_28px_rgba(52,211,153,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nodejs/nodejs-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nodejs/nodejs-original.svg',
     fallbackBadge: 'Nd',
   },
   {
@@ -112,7 +112,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Express.js',
     category: 'Backend',
     accent: 'hover:border-neutral-400/60 hover:shadow-[0_0_28px_rgba(255,255,255,0.14)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/express/express-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/express/express-original.svg',
     fallbackBadge: 'Ex',
   },
   {
@@ -128,7 +128,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Java',
     category: 'Backend',
     accent: 'hover:border-orange-400/60 hover:shadow-[0_0_28px_rgba(251,146,60,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/java/java-original.svg',
     fallbackBadge: 'Jv',
   },
   {
@@ -136,7 +136,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Spring Boot',
     category: 'Backend',
     accent: 'hover:border-lime-400/60 hover:shadow-[0_0_28px_rgba(163,230,53,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/spring/spring-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/spring/spring-original.svg',
     fallbackBadge: 'Sp',
   },
   {
@@ -144,7 +144,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Python',
     category: 'Backend',
     accent: 'hover:border-amber-400/60 hover:shadow-[0_0_28px_rgba(251,191,36,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/python/python-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/python/python-original.svg',
     fallbackBadge: 'Py',
   },
   {
@@ -152,7 +152,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'PHP',
     category: 'Backend',
     accent: 'hover:border-indigo-400/60 hover:shadow-[0_0_28px_rgba(129,140,248,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/php/php-original.svg',
     fallbackBadge: 'PHP',
   },
 
@@ -162,7 +162,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'PostgreSQL',
     category: 'Database',
     accent: 'hover:border-blue-400/60 hover:shadow-[0_0_28px_rgba(96,165,250,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postgresql/postgresql-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/postgresql/postgresql-original.svg',
     fallbackBadge: 'PG',
   },
   {
@@ -170,7 +170,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'MySQL',
     category: 'Database',
     accent: 'hover:border-sky-400/60 hover:shadow-[0_0_28px_rgba(56,189,248,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mysql/mysql-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mysql/mysql-original.svg',
     fallbackBadge: 'SQL',
   },
   {
@@ -178,7 +178,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'MongoDB',
     category: 'Database',
     accent: 'hover:border-emerald-400/60 hover:shadow-[0_0_28px_rgba(52,211,153,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/mongodb/mongodb-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/mongodb/mongodb-original.svg',
     fallbackBadge: 'MDB',
   },
   {
@@ -194,7 +194,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Prisma',
     category: 'Database',
     accent: 'hover:border-indigo-400/60 hover:shadow-[0_0_28px_rgba(129,140,248,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/prisma/prisma-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/prisma/prisma-original.svg',
     fallbackBadge: 'Pr',
   },
   {
@@ -202,7 +202,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Redis',
     category: 'Database',
     accent: 'hover:border-rose-400/60 hover:shadow-[0_0_28px_rgba(251,113,133,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/redis/redis-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/redis/redis-original.svg',
     fallbackBadge: 'Rd',
   },
 
@@ -212,7 +212,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'React Native',
     category: 'Mobile & Design',
     accent: 'hover:border-cyan-400/60 hover:shadow-[0_0_28px_rgba(34,211,238,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/react/react-original.svg',
     fallbackBadge: 'RN',
   },
   {
@@ -228,7 +228,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Figma',
     category: 'Mobile & Design',
     accent: 'hover:border-pink-400/60 hover:shadow-[0_0_28px_rgba(244,114,182,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/figma/figma-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/figma/figma-original.svg',
     fallbackBadge: 'Fg',
   },
 
@@ -238,7 +238,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'AWS',
     category: 'Cloud & DevOps',
     accent: 'hover:border-amber-400/60 hover:shadow-[0_0_28px_rgba(251,191,36,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/amazonwebservices/amazonwebservices-plain-wordmark.svg',
     fallbackBadge: 'AWS',
   },
   {
@@ -246,7 +246,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Nginx',
     category: 'Cloud & DevOps',
     accent: 'hover:border-emerald-400/60 hover:shadow-[0_0_28px_rgba(52,211,153,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/nginx/nginx-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/nginx/nginx-original.svg',
     fallbackBadge: 'Ng',
   },
   {
@@ -254,7 +254,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Docker',
     category: 'Cloud & DevOps',
     accent: 'hover:border-sky-400/60 hover:shadow-[0_0_28px_rgba(56,189,248,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/docker/docker-original.svg',
     fallbackBadge: 'Dk',
   },
   {
@@ -262,7 +262,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Git',
     category: 'Cloud & DevOps',
     accent: 'hover:border-orange-400/60 hover:shadow-[0_0_28px_rgba(251,146,60,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/git/git-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/git/git-original.svg',
     fallbackBadge: 'Git',
   },
   {
@@ -270,7 +270,7 @@ export const TECH_STACK: readonly TechStackItem[] = [
     name: 'Linux',
     category: 'Cloud & DevOps',
     accent: 'hover:border-yellow-400/60 hover:shadow-[0_0_28px_rgba(250,204,21,0.18)]',
-    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/linux/linux-original.svg',
+    iconUrl: 'https://cdn.jsdelivr.net/gh/devicons/devicon@v2.17.0/icons/linux/linux-original.svg',
     fallbackBadge: 'Lx',
   },
 ]
